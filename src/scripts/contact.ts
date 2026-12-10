@@ -26,6 +26,9 @@ if (form) {
     document.querySelector<HTMLElement>("#challenge-error")!;
   const widget = document.querySelector<HTMLElement>("#turnstile-widget")!;
   const success = document.querySelector<HTMLElement>("#contact-success")!;
+  const successLabel = document.querySelector<HTMLElement>(
+    "#contact-success-label",
+  )!;
   const successTitle = document.querySelector<HTMLElement>(
     "#contact-success-title",
   )!;
@@ -132,6 +135,9 @@ if (form) {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
       form.reset();
+      successLabel.textContent = result.testMode
+        ? "[ MODO DE TESTE ]"
+        : "[ MENSAGEM RECEBIDA ]";
       successTitle.textContent = result.testMode
         ? "Prévia do envio."
         : "Sua ideia chegou.";
