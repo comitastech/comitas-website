@@ -7,13 +7,6 @@ export const site = {
   country: "Brasil",
   heroLead:
     "Construímos sistemas e agentes de IA junto com quem toca o negócio.",
-  /**
-   * WhatsApp link: a path on our own site. The redirect from /whatsapp to
-   * WhatsApp is configured in the Cloudflare dashboard, outside the code,
-   * so the phone number never appears in this public repository.
-   * Opens in a new tab.
-   */
-  whatsappUrl: "/whatsapp",
   /** Section anchors, in page order. Targets arrive with the section PRs. */
   nav: [
     { label: "Como trabalhamos", href: "/#como-trabalhamos" },
@@ -27,5 +20,5 @@ export const site = {
   ],
 } as const;
 
-/** Where "talk to us" buttons point (opens in a new tab). */
-export const contactHref: string = site.whatsappUrl;
+/** Where contact buttons point. */
+export const contactHref: string = "/#contato";

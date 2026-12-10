@@ -5,9 +5,19 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "comitas-website",
+  "main": "worker/index.js",
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMIT",
+      "namespace_id": "8819382",
+      "simple": { "limit": 3, "period": 60 },
+    },
+  ],
   "compatibility_date": "2026-11-27",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // /design -> /design/ (matches Astro's directory output).
     "html_handling": "auto-trailing-slash",
     // Serves dist/404.html once the site has one; plain 404 until then.

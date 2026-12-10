@@ -12,7 +12,6 @@ import Button from "./Button.astro";
 import SectionLabel from "./SectionLabel.astro";
 import limestone from "../assets/contact/limestone.webp";
 import limestoneMobile from "../assets/contact/limestone-mobile.webp";
-import { contactHref } from "../config/site";
 
 const backgroundImages = {
   "--limestone-wide": `url("${limestone.src}")`,
@@ -44,26 +43,138 @@ const backgroundImages = {
           <span class="measure-tick measure-tick--end"></span>
         </span>
       </div>
-      <p
-        class="rv type-body-lg mt-8 max-w-[40ch] text-fg-muted"
-        style="--rv-i: 3"
-      >
-        Conte no WhatsApp. A primeira conversa é por nossa conta.
+      <p class="type-body-lg mt-8 max-w-[40ch] text-fg-muted">
+        Conte sua ideia. Vamos pensar juntos no próximo passo.
       </p>
-      <div class="rv mt-10" style="--rv-i: 4">
-        <Button href={contactHref} arrow="external" target="_blank">
-          Chamar no WhatsApp
-        </Button>
-      </div>
+      <form class="contact-form mt-10" id="contact-form" novalidate>
+        <div class="field">
+          <label for="contact-name">Nome</label>
+          <input
+            id="contact-name"
+            name="name"
+            required
+            maxlength="100"
+            autocomplete="name"
+            aria-describedby="error-name"
+          />
+          <span id="error-name" class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="contact-email">E-mail</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+            aria-describedby="error-email"
+          />
+          <span id="error-email" class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="contact-company">
+            Empresa <span>(opcional)</span>
+          </label>
+          <input
+            id="contact-company"
+            name="company"
+            maxlength="100"
+            autocomplete="organization"
+          />
+        </div>
+        <div class="field">
+          <label for="contact-idea">Sua ideia</label>
+          <textarea
+            id="contact-idea"
+            name="idea"
+            required
+            minlength="20"
+            maxlength="2000"
+            rows="5"
+            aria-describedby="idea-help error-idea"
+          ></textarea>
+          <span id="idea-help">De 20 a 2.000 caracteres.</span>
+          <span id="error-idea" class="field-error"></span>
+        </div>
+        <div class="trap" aria-hidden="true">
+          <label for="contact-website">Site</label>
+          <input
+            id="contact-website"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+        <div id="turnstile-widget"></div>
+        <p id="challenge-error" class="field-error" role="alert"></p>
+        <Button type="submit">Enviar ideia</Button>
+        <p id="contact-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
 
 <script>
   import "../scripts/reveal";
+  import "../scripts/contact";
 </script>
 
 <style>
+  .contact-form {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 42rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field label {
+    font-weight: 600;
+  }
+  .field label span,
+  #idea-help {
+    font-size: 0.875rem;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    border: 1px solid #514840;
+    border-radius: 3px;
+    background: #fff;
+    color: #101010;
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: 2px solid #101010;
+    outline-offset: 2px;
+  }
+  .field [aria-invalid="true"] {
+    border: 2px solid #842b17;
+  }
+  .field-error {
+    color: #842b17;
+    font-size: 0.875rem;
+  }
+  .field-error:empty {
+    display: none;
+  }
+  .trap {
+    position: absolute;
+    left: -10000px;
+  }
+  .contact-form :global(.btn) {
+    justify-self: start;
+  }
+  #contact-status {
+    min-height: 1.5em;
+  }
+  #contact-status a {
+    text-decoration: underline;
+  }
   .contact {
     /* Keep the label and supporting copy legible over the photo. */
     --color-fg-muted: #2e231c;

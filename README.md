@@ -26,7 +26,7 @@ npm run icons         # regenerate raster favicons from src/assets/brand
 | `src/layouts/BaseLayout.astro` | HTML shell, fonts, icons, header, footer |
 | `src/assets/brand/` | Approved logo files, used as is (see its README for usage rules) |
 | `scripts/generate-icons.mjs` | Builds `favicon.ico`, `apple-touch-icon.png` and manifest icons from the brand icon (`npm run icons`) |
-| `src/config/site.ts` | Site-wide settings (WhatsApp link, navigation) |
+| `src/config/site.ts` | Site-wide settings (contact anchor, navigation) |
 | `src/config/indexing.ts` | Search indexing switch (site is noindex for now; see `docs/indexing.md`) |
 | `src/pages/design.astro` | Internal review page for the design foundation (`/design`, noindex) |
 
@@ -46,8 +46,22 @@ The logo files in `src/assets/brand/` are the approved originals: never redraw t
 
 ## Hosting
 
-Cloudflare Workers with static assets, configured in `wrangler.jsonc` (no server code). Workers Builds runs `npm run build`, then deploys `main` to production and creates a Preview URL for every other branch, so each pull request gets its own preview.
+Cloudflare Workers with static assets and a contact endpoint, configured in `wrangler.jsonc`. Workers Builds runs `npm run build`, then deploys `main` to production and creates a Preview URL for every other branch, so each pull request gets its own preview.
 
 ## Fonts
 
 [Geist and Geist Mono](https://github.com/vercel/geist-font) by The Geist Project Authors, licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/). Files come from the `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` packages and are self-hosted through Astro's font API. The license ships with the site at `/licenses/geist-ofl.txt`.
+
+
+## Contact form setup
+
+The endpoint is `worker/index.js`. Configure production and preview independently in Workers settings. Never commit real credentials. Before enabling real email, replace the proposed `[prazo a definir]` in the confirmation copy.
+
+1. Add and verify the sending domain in Resend. In its DNS provider, add the exact DKIM TXT and SPF sending records (typically MX and TXT) that Resend displays; add DMARC if appropriate. Wait for Resend to report the domain verified.
+2. Create a Turnstile widget for each production hostname and configure `TURNSTILE_SITE_KEY` as a Worker variable and `TURNSTILE_SECRET_KEY` as a Worker secret. Site keys are public; secret keys are not.
+3. Set Worker secrets `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` (the latter must use the verified domain, e.g. contato@your-domain). Optionally set `CONTACT_FALLBACK_EMAIL` to a public alternative contact address. Use the Cloudflare dashboard or `wrangler secret put NAME`; do not put values in the repository.
+4. Without `RESEND_API_KEY`, the endpoint logs only that a test submission was accepted and returns success without delivering or storing its contents. The widget falls back to Cloudflare's public test keys in that mode. This is a preview only: never leave production without the real key, since visitors otherwise see success with no delivery. Real sending refuses test Turnstile keys.
+5. The Worker rate limit is 3 requests per IP per 60 seconds, approximated independently at each Cloudflare location. It is not a strict global limit; supplement with a strict rate limit if stronger abuse protection is needed. Invalid attempts count. Test keys and configuration must be set separately in preview if production variables are inherited by the hosting setup.
+6. Test the complete real flow with an authorized mailbox after configuration. If internal delivery succeeds but the confirmation fails, the visitor is informed; operators should monitor Worker logs.
+
+Round 0: initial contact form and server endpoint.
