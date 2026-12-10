@@ -24,7 +24,15 @@
     "not_found_handling": "404-page",
   },
   // Required by `wrangler preview`. Empty: previews use the top-level
-  // settings above (the site has no bindings or variables).
+  // bindings are configured separately from production.
   // https://developers.cloudflare.com/workers/previews/configuration/
-  "previews": {},
+  "previews": {
+    "ratelimits": [
+      {
+        "name": "CONTACT_RATE_LIMIT",
+        "namespace_id": "8819383",
+        "simple": { "limit": 3, "period": 60 },
+      },
+    ],
+  },
 }
