@@ -46,7 +46,14 @@ const backgroundImages = {
       <p class="type-body-lg mt-8 max-w-[40ch] text-fg-muted">
         Conte sua ideia. Vamos pensar juntos no próximo passo.
       </p>
-      <form class="contact-form mt-10" id="contact-form" novalidate>
+      <form
+        class="contact-form mt-10"
+        id="contact-form"
+        method="post"
+        action="/api/contact"
+        novalidate
+      >
+        <noscript>Ative o JavaScript para enviar sua ideia.</noscript>
         <div class="field">
           <label for="contact-name">Nome</label>
           <input
