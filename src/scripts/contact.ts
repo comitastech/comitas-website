@@ -1,7 +1,12 @@
 interface Turnstile {
   render: (
     element: HTMLElement,
-    options: { sitekey: string; size: "compact" | "normal"; language: string },
+    options: {
+      sitekey: string;
+      size: "compact" | "normal";
+      language: string;
+      appearance: "interaction-only";
+    },
   ) => string;
   reset: (id: string) => void;
 }
@@ -20,6 +25,24 @@ if (form) {
   const challengeError =
     document.querySelector<HTMLElement>("#challenge-error")!;
   const widget = document.querySelector<HTMLElement>("#turnstile-widget")!;
+  const success = document.querySelector<HTMLElement>("#contact-success")!;
+  const successTitle = document.querySelector<HTMLElement>(
+    "#contact-success-title",
+  )!;
+  const successDetail = document.querySelector<HTMLElement>(
+    "#contact-success-detail",
+  )!;
+  const again = document.querySelector<HTMLButtonElement>("#contact-again")!;
+  again.addEventListener("click", () => {
+    success.hidden = true;
+    form.hidden = false;
+    form.reset();
+    form
+      .querySelectorAll("[aria-invalid]")
+      .forEach((input) => input.removeAttribute("aria-invalid"));
+    status.textContent = "";
+    (form.elements.namedItem("name") as HTMLInputElement).focus();
+  });
   let widgetId = "";
   let fallbackEmail = "";
   fetch("/api/contact-config")
@@ -37,6 +60,7 @@ if (form) {
             sitekey: config.siteKey,
             size: widget.clientWidth < 300 ? "compact" : "normal",
             language: "pt-br",
+            appearance: "interaction-only",
           });
       };
       script.onerror = () => {
@@ -72,9 +96,7 @@ if (form) {
   };
   fields.forEach((field) => {
     const input = form.elements.namedItem(field) as HTMLInputElement;
-    input.addEventListener("input", () => {
-      if (input.getAttribute("aria-invalid") === "true") validate(field);
-    });
+    input.addEventListener("blur", () => validate(field));
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -110,10 +132,17 @@ if (form) {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
       form.reset();
-      status.textContent =
-        result.confirmationSent === false
+      successTitle.textContent = result.testMode
+        ? "Prévia do envio."
+        : "Sua ideia chegou.";
+      successDetail.textContent = result.testMode
+        ? "Esta é uma prévia: nenhum e-mail foi enviado."
+        : result.confirmationSent === false
           ? "Recebemos sua ideia, mas não conseguimos enviar a confirmação por e-mail."
-          : "Recebemos sua ideia. Obrigado por compartilhar com a gente.";
+          : "Enviamos uma confirmação para seu e-mail.";
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
     } catch {
       status.textContent = "Não foi possível enviar. Tente de novo";
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fallbackEmail)) {

@@ -95,7 +95,7 @@ export default {
       return json({ error: "challenge" }, 400);
     if (!env.RESEND_API_KEY) {
       console.log("Contact test submission accepted; no email sent.");
-      return json({ ok: true });
+      return json({ ok: true, testMode: true });
     }
     if (!env.CONTACT_FROM_EMAIL || !env.CONTACT_TO_EMAIL)
       return json({ error: "unavailable" }, 503);
