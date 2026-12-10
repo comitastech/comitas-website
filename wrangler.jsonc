@@ -1,4 +1,4 @@
-// Cloudflare Workers configuration: static site, no server code.
+// Cloudflare Workers configuration: static assets and contact endpoint.
 // Workers Builds runs `npm run build`, then `npx wrangler deploy` for `main`
 // and `npx wrangler preview` for other branches (one Preview URL per branch).
 // https://developers.cloudflare.com/workers/static-assets/
@@ -6,6 +6,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "comitas-website",
   "main": "worker/index.js",
+  // Preserve dashboard-managed runtime variables when Workers Builds deploys.
+  "keep_vars": true,
   "ratelimits": [
     {
       "name": "CONTACT_RATE_LIMIT",
@@ -23,8 +25,7 @@
     // Serves dist/404.html once the site has one; plain 404 until then.
     "not_found_handling": "404-page",
   },
-  // Required by `wrangler preview`. Empty: previews use the top-level
-  // bindings are configured separately from production.
+  // Preview bindings are configured separately from production.
   // https://developers.cloudflare.com/workers/previews/configuration/
   "previews": {
     "ratelimits": [

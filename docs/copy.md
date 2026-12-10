@@ -11,7 +11,7 @@ fala do contexto do cliente. Sem copiar frases deles.
 
 Construímos sistemas e agentes de IA junto com quem toca o negócio.
 
-**Botão:** Conversar no WhatsApp
+**Botão:** Entre em contato
 
 ---
 
@@ -52,14 +52,14 @@ Todo sistema começa por um bom desenho.
 ## 5. Chamada final
 
 **Tem uma ideia parada ou um processo travando a operação?**
-Conte no WhatsApp. A primeira conversa é por nossa conta.
+Conte sua ideia. Vamos pensar juntos no próximo passo.
 
-**Botão:** Chamar no WhatsApp
+**Botão do formulário:** Enviar mensagem
 
 ---
 
 ## Rodapé
-© 2026 Comitas. Todos os direitos reservados. · Brasil · WhatsApp
+© 2026 Comitas. Todos os direitos reservados. · Brasil · Contato
 
 ---
 
@@ -72,13 +72,14 @@ Conte no WhatsApp. A primeira conversa é por nossa conta.
 **Mescla Produtora.** Site institucional para produtora audiovisual. mesclaprod.me
 
 
-## Contato por e-mail — PROPOSTA (rodada 0)
+## Contato por e-mail — PROPOSTA
 
 - Título: Tem uma ideia parada ou um processo travando a operação?
 - Apoio: Conte sua ideia. Vamos pensar juntos no próximo passo.
 - Campos: Nome; E-mail; Empresa (opcional); Sua ideia (de 20 a 2.000 caracteres).
-- Ação: Enviar ideia. Enviando: Enviando sua ideia…
-- Sucesso: Sua ideia chegou. Enviamos uma confirmação para seu e-mail. Enviar outra ideia.
+- Chamadas para o formulário: Entre em contato.
+- Ação: Enviar mensagem. Enviando: Enviando sua mensagem…
+- Sucesso: Sua ideia chegou. Enviamos uma confirmação para seu e-mail. Entre em contato.
 - Erro: Não foi possível enviar. Tente de novo. Quando configurado, também mostrar o endereço alternativo.
 - E-mail interno: assunto “Nova ideia de [nome]: [início da ideia]”; corpo com nome, e-mail, empresa e ideia; resposta para o e-mail informado.
 - E-mail de confirmação: “Olá, [nome]! Recebemos sua mensagem e agradecemos por compartilhar sua ideia com a gente. Vamos responder em [prazo a definir].” Seguido do resumo enviado e assinatura Comitas. O prazo precisa ser definido antes do envio real.

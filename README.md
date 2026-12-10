@@ -55,13 +55,23 @@ Cloudflare Workers with static assets and a contact endpoint, configured in `wra
 
 ## Contact form setup
 
-The endpoint is `worker/index.js`. Configure production and preview independently in Workers settings. Never commit real credentials. Before enabling real email, replace the proposed `[prazo a definir]` in the confirmation copy.
+The endpoint is `worker/index.js`. All of these are **Worker runtime** settings; none is needed in Astro's build or in Settings > Build > Build variables and secrets. In Cloudflare, choose **Workers & Pages > comitas-website > Settings > Variables and Secrets > Add**; select the indicated type for each name. Never commit real values.
 
-1. Add and verify the sending domain in Resend. In its DNS provider, add the exact DKIM TXT and SPF sending records (typically MX and TXT) that Resend displays; add DMARC if appropriate. Wait for Resend to report the domain verified.
-2. Create a Turnstile widget for each production hostname and configure `TURNSTILE_SITE_KEY` as a Worker variable and `TURNSTILE_SECRET_KEY` as a Worker secret. Site keys are public; secret keys are not.
-3. Set Worker secrets `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` (the latter must use the verified domain, e.g. contato@your-domain). Optionally set `CONTACT_FALLBACK_EMAIL` to a public alternative contact address. Use the Cloudflare dashboard or `wrangler secret put NAME`; do not put values in the repository.
-4. Without `RESEND_API_KEY`, the endpoint logs only that a test submission was accepted and returns success without delivering or storing its contents. The widget falls back to Cloudflare's public test keys in that mode. This is a preview only: never leave production without the real key, since visitors otherwise see success with no delivery. Real sending refuses test Turnstile keys.
-5. The Worker rate limit is 3 requests per IP per 60 seconds, approximated independently at each Cloudflare location. It is not a strict global limit; supplement with a strict rate limit if stronger abuse protection is needed. Invalid attempts count. Test keys and configuration must be set separately in preview if production variables are inherited by the hosting setup.
-6. Test the complete real flow with an authorized mailbox after configuration. If internal delivery succeeds but the confirmation fails, the visitor is informed; operators should monitor Worker logs.
+| Name | Dashboard type | Purpose |
+|---|---|---|
+| `RESEND_API_KEY` | Secret | Resend API key; absence enables test mode. |
+| `CONTACT_TO_EMAIL` | Secret | Recipient for internal messages. |
+| `CONTACT_FROM_EMAIL` | Secret | Verified sender address, e.g. `contato@<verified-domain>`; Resend also accepts `Name <address@verified-domain>`. |
+| `TURNSTILE_SITE_KEY` | Text / variable | Public Turnstile site key; served at runtime by `/api/contact-config`, not embedded in Astro's static build. |
+| `TURNSTILE_SECRET_KEY` | Secret | Turnstile verification key, server-side only. |
+| `CONTACT_FALLBACK_EMAIL` | Text / variable (optional) | Public alternative shown on failure; omit to show only retry guidance. |
 
-Round 0: initial contact form and server endpoint.
+Add the Resend domain and publish the exact DKIM TXT and SPF sending records (typically MX and TXT) provided in its dashboard, then wait for verification. Create a managed Turnstile widget for the production hostname and use its production keys. Configure production and previews separately; previews do not inherit production secrets and use Cloudflare's public test keys when the Resend key is absent.
+
+Select **Deploy** in the Variables and Secrets drawer to create and activate a Worker version with the new settings. This applies settings to the currently deployed Worker; it does not merge or deploy this PR. After the PR is merged, Workers Builds deploys the new code. No separate Astro rebuild is required just for these runtime values. `keep_vars` preserves dashboard-managed variables across future Wrangler deployments; secrets are retained by Wrangler independently. Confirm the settings remain present after deployment.
+
+Without `RESEND_API_KEY`, the endpoint logs only that a test submission was accepted and returns a test confirmation without delivering or storing its contents. Never leave production in this mode. Real sending refuses Turnstile test keys. Before enabling real email, replace the proposed `[prazo a definir]` in the confirmation copy and test both emails with an authorized mailbox.
+
+The `CONTACT_RATE_LIMIT` binding is configured in `wrangler.jsonc`, not as a dashboard variable. Its limit is 3 requests per IP per 60 seconds, approximated independently at each Cloudflare location; it is not a strict global limit. Invalid attempts count. If internal delivery succeeds but the confirmation fails, the visitor is informed; operators should monitor Worker logs.
+
+Round 0: initial form. Round 1: visual and interaction review, including internal validation and scrolling adjustments. Round 2: approved contact CTA and button copy.

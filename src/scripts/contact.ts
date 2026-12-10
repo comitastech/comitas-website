@@ -119,7 +119,7 @@ if (form) {
     }
     submit.disabled = true;
     submit.querySelector(".btn__label")!.textContent = "Enviando…";
-    status.textContent = "Enviando sua ideia…";
+    status.textContent = "Enviando sua mensagem…";
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -168,7 +168,7 @@ if (form) {
       status.append(".");
     } finally {
       submit.disabled = false;
-      submit.querySelector(".btn__label")!.textContent = "Enviar ideia";
+      submit.querySelector(".btn__label")!.textContent = "Enviar mensagem";
       if (widgetId) window.turnstile?.reset(widgetId);
     }
   });
