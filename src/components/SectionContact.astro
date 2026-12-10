@@ -124,13 +124,12 @@ const backgroundImages = {
         id="contact-success"
         class="contact-success mt-10"
         hidden
-        tabindex="-1"
         aria-live="polite"
       >
         <p id="contact-success-label" class="type-label">
           [ MENSAGEM RECEBIDA ]
         </p>
-        <h3 id="contact-success-title" class="type-h2 mt-5">
+        <h3 id="contact-success-title" class="type-h2 mt-5" tabindex="-1">
           Sua ideia chegou.
         </h3>
         <p id="contact-success-detail" class="type-body mt-4"></p>
@@ -230,8 +229,11 @@ const backgroundImages = {
     max-width: 42rem;
     animation: confirmation-enter 250ms ease-out both;
   }
-  .contact-success:focus {
+  .contact-success h3:focus {
     outline: none;
+  }
+  .contact-success h3 {
+    scroll-margin-top: calc(var(--header-height) + 5rem);
   }
   .contact-again {
     font-family: var(--font-mono);

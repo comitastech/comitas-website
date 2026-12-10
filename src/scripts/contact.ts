@@ -105,8 +105,9 @@ if (form) {
     event.preventDefault();
     status.textContent = "";
     challengeError.textContent = "";
-    const valid = fields.map(validate).every(Boolean);
-    if (!valid) {
+    // Validate every field before moving focus; do not short-circuit.
+    const validationResults = fields.map((field) => validate(field));
+    if (validationResults.includes(false)) {
       form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       return;
     }
@@ -148,7 +149,13 @@ if (form) {
           : "Enviamos uma confirmação para seu e-mail.";
       form.hidden = true;
       success.hidden = false;
-      success.focus();
+      successTitle.focus({ preventScroll: true });
+      successTitle.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
     } catch {
       status.textContent = "Não foi possível enviar. Tente de novo";
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fallbackEmail)) {
