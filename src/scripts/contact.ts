@@ -163,7 +163,7 @@ if (form) {
       form.hidden = true;
       success.hidden = false;
       successTitle.focus({ preventScroll: true });
-      successTitle.scrollIntoView({
+      success.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
           : "smooth",

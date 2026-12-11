@@ -243,6 +243,7 @@ const backgroundImages = {
   }
   .contact-success {
     max-width: 42rem;
+    scroll-margin-top: calc(var(--header-height) + 2rem);
     animation: confirmation-enter 250ms ease-out both;
   }
   #contact-success-label,
@@ -275,9 +276,6 @@ const backgroundImages = {
   }
   .contact-success h3:focus {
     outline: none;
-  }
-  .contact-success h3 {
-    scroll-margin-top: calc(var(--header-height) + 5rem);
   }
   @keyframes confirmation-enter {
     from {
