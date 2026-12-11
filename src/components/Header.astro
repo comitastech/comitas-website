@@ -1,9 +1,9 @@
 ---
 /**
  * Site header: approved wordmark on the left; on the right the section links
- * (mono, uppercase) and a small WhatsApp button.
+ * (mono, uppercase) and a small contact button.
  *
- * - Sticky: the page is one long scroll, so the links and the WhatsApp button
+ * - Sticky: the page is one long scroll, so the links and the contact button
  *   stay one tap away. It is transparent at the top and gets a translucent
  *   page-colored background (blurred, with a hairline) once the page moves,
  *   so text underneath never fights with the links.
@@ -36,8 +36,8 @@ import { contactHref, site } from "../config/site";
             ))}
           </ul>
         </nav>
-        <Button href={contactHref} arrow="external" target="_blank">
-          WhatsApp
+        <Button href={contactHref} arrow="right">
+          Entre em contato
         </Button>
       </div>
     </div>

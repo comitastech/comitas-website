@@ -26,7 +26,7 @@ npm run icons         # regenerate raster favicons from src/assets/brand
 | `src/layouts/BaseLayout.astro` | HTML shell, fonts, icons, header, footer |
 | `src/assets/brand/` | Approved logo files, used as is (see its README for usage rules) |
 | `scripts/generate-icons.mjs` | Builds `favicon.ico`, `apple-touch-icon.png` and manifest icons from the brand icon (`npm run icons`) |
-| `src/config/site.ts` | Site-wide settings (WhatsApp link, navigation) |
+| `src/config/site.ts` | Site-wide settings (contact anchor, navigation) |
 | `src/config/indexing.ts` | Search indexing switch (site is noindex for now; see `docs/indexing.md`) |
 | `src/pages/design.astro` | Internal review page for the design foundation (`/design`, noindex) |
 
@@ -46,8 +46,32 @@ The logo files in `src/assets/brand/` are the approved originals: never redraw t
 
 ## Hosting
 
-Cloudflare Workers with static assets, configured in `wrangler.jsonc` (no server code). Workers Builds runs `npm run build`, then deploys `main` to production and creates a Preview URL for every other branch, so each pull request gets its own preview.
+Cloudflare Workers with static assets and a contact endpoint, configured in `wrangler.jsonc`. Workers Builds runs `npm run build`, then deploys `main` to production and creates a Preview URL for every other branch, so each pull request gets its own preview.
 
 ## Fonts
 
 [Geist and Geist Mono](https://github.com/vercel/geist-font) by The Geist Project Authors, licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/). Files come from the `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` packages and are self-hosted through Astro's font API. The license ships with the site at `/licenses/geist-ofl.txt`.
+
+
+## Contact form setup
+
+The endpoint is `worker/index.js`. All of these are **Worker runtime** settings; none is needed in Astro's build or in Settings > Build > Build variables and secrets. In Cloudflare, choose **Workers & Pages > comitas-website > Settings > Variables and Secrets > Add**; select the indicated type for each name. Never commit real values.
+
+| Name | Dashboard type | Purpose |
+|---|---|---|
+| `RESEND_API_KEY` | Secret | Resend API key; absence enables test mode. |
+| `CONTACT_TO_EMAIL` | Secret | Recipient for internal messages. |
+| `CONTACT_FROM_EMAIL` | Secret | Verified sender address, e.g. `contato@<verified-domain>`; Resend also accepts `Name <address@verified-domain>`. |
+| `TURNSTILE_SITE_KEY` | Text / variable | Public Turnstile site key; served at runtime by `/api/contact-config`, not embedded in Astro's static build. |
+| `TURNSTILE_SECRET_KEY` | Secret | Turnstile verification key, server-side only. |
+| `CONTACT_FALLBACK_EMAIL` | Text / variable (optional) | Public alternative shown on failure; omit to show only retry guidance. |
+
+Add the Resend domain and publish the exact DKIM TXT and SPF sending records (typically MX and TXT) provided in its dashboard, then wait for verification. Create a managed Turnstile widget for the production hostname and use its production keys. Configure production and previews separately; previews do not inherit production secrets and use Cloudflare's public test keys when the Resend key is absent.
+
+Select **Deploy** in the Variables and Secrets drawer to create and activate a Worker version with the new settings. This applies settings to the currently deployed Worker; it does not merge or deploy this PR. After the PR is merged, Workers Builds deploys the new code. No separate Astro rebuild is required just for these runtime values. `keep_vars` preserves dashboard-managed variables across future Wrangler deployments; secrets are retained by Wrangler independently. Confirm the settings remain present after deployment.
+
+Without `RESEND_API_KEY`, the endpoint logs only that a test submission was accepted and returns a test confirmation without delivering or storing its contents. Never leave production in this mode. Real sending refuses Turnstile test keys. Before enabling real email, replace the proposed `[prazo a definir]` in the confirmation copy and test both emails with an authorized mailbox.
+
+The `CONTACT_RATE_LIMIT` binding is configured in `wrangler.jsonc`, not as a dashboard variable. Its limit is 3 requests per IP per 60 seconds, approximated independently at each Cloudflare location; it is not a strict global limit. Invalid attempts count. If internal delivery succeeds but the confirmation fails, the visitor is informed; operators should monitor Worker logs.
+
+Round 0: initial form. Round 1: visual and interaction review, including internal validation and scrolling adjustments. Round 2: approved contact CTA and button copy.
