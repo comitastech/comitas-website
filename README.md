@@ -70,7 +70,7 @@ Add the Resend domain and publish the exact DKIM TXT and SPF sending records (ty
 
 Select **Deploy** in the Variables and Secrets drawer to create and activate a Worker version with the new settings. This applies settings to the currently deployed Worker; it does not merge or deploy this PR. After the PR is merged, Workers Builds deploys the new code. No separate Astro rebuild is required just for these runtime values. `keep_vars` preserves dashboard-managed variables across future Wrangler deployments; secrets are retained by Wrangler independently. Confirm the settings remain present after deployment.
 
-Without `RESEND_API_KEY`, the endpoint logs only that a test submission was accepted and returns a test confirmation without delivering or storing its contents. Never leave production in this mode. Real sending refuses Turnstile test keys. Before enabling real email, replace the proposed `[prazo a definir]` in the confirmation copy and test both emails with an authorized mailbox.
+Without `RESEND_API_KEY`, the endpoint logs only that a test submission was accepted and returns a test confirmation without delivering or storing its contents. Never leave production in this mode. Real sending refuses Turnstile test keys. Test both emails with an authorized mailbox after configuration.
 
 The `CONTACT_RATE_LIMIT` binding is configured in `wrangler.jsonc`, not as a dashboard variable. Its limit is 3 requests per IP per 60 seconds, approximated independently at each Cloudflare location; it is not a strict global limit. Invalid attempts count. If internal delivery succeeds but the confirmation fails, the visitor is informed; operators should monitor Worker logs.
 

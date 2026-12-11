@@ -145,8 +145,8 @@ if (form) {
       successDetail.textContent = result.testMode
         ? "Esta é uma prévia: nenhum e-mail foi enviado."
         : result.confirmationSent === false
-          ? "Recebemos sua ideia, mas não conseguimos enviar a confirmação por e-mail."
-          : "Enviamos uma confirmação para seu e-mail.";
+          ? "Recebemos sua ideia, mas não conseguimos enviar a confirmação por e-mail. Vamos responder em até 5 dias úteis."
+          : "Enviamos uma confirmação para seu e-mail. Vamos responder em até 5 dias úteis.";
       form.hidden = true;
       success.hidden = false;
       successTitle.focus({ preventScroll: true });
