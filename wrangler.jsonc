@@ -8,6 +8,8 @@
   "main": "worker/index.js",
   // Preserve dashboard-managed runtime variables when Workers Builds deploys.
   "keep_vars": true,
+  // Public Turnstile site key; verification secret remains in the Worker settings.
+  "vars": { "TURNSTILE_SITE_KEY": "0x4AAAAAAGq2eAm4x4e6d7wC" },
   "ratelimits": [
     {
       "name": "CONTACT_RATE_LIMIT",

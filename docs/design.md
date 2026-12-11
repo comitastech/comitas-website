@@ -40,6 +40,8 @@ Base para o design e o desenvolvimento do site. A copy está em `docs/copy.md`.
   --color-on-inverse: #F9F9F9;
   --color-layer-back: #3D3A39;  /* camada de trás da logo no footer */
   --color-layer-front: #E9E6E2; /* camada da frente da logo no footer (off-white quente, diferente do fundo) */
+  --color-success: #4F7A3A;     /* ícone de confirmação, verde oliva sobre pedra */
+  --color-success-label: #344A2E; /* rótulo de confirmação, verde musgo escuro */
   --color-accent: #FF4F00;      /* PROVISÓRIO — testar outras opções */
 }
 ```

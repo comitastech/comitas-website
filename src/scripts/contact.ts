@@ -35,43 +35,52 @@ if (form) {
   const successDetail = document.querySelector<HTMLElement>(
     "#contact-success-detail",
   )!;
-  const again = document.querySelector<HTMLButtonElement>("#contact-again")!;
-  again.addEventListener("click", () => {
-    success.hidden = true;
-    form.hidden = false;
-    form.reset();
-    form
-      .querySelectorAll("[aria-invalid]")
-      .forEach((input) => input.removeAttribute("aria-invalid"));
-    status.textContent = "";
-    (form.elements.namedItem("name") as HTMLInputElement).focus();
-  });
   let widgetId = "";
   let fallbackEmail = "";
+  let serviceAvailable = false;
+  const showDeliveryError = () => {
+    status.textContent = "Não foi possível enviar. Tente de novo";
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fallbackEmail)) {
+      status.append(" ou escreva para ");
+      const link = document.createElement("a");
+      link.href = `mailto:${fallbackEmail}`;
+      link.textContent = fallbackEmail;
+      status.append(link);
+    }
+    status.append(".");
+  };
   fetch("/api/contact-config")
     .then((response) => response.json())
-    .then((config: { siteKey: string; fallbackEmail: string }) => {
-      fallbackEmail = config.fallbackEmail;
-      if (!config.siteKey) throw new Error("Missing site key");
-      const script = document.createElement("script");
-      script.src =
-        "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      script.async = true;
-      script.onload = () => {
-        if (window.turnstile)
-          widgetId = window.turnstile.render(widget, {
-            sitekey: config.siteKey,
-            size: widget.clientWidth < 300 ? "compact" : "normal",
-            language: "pt-br",
-            appearance: "interaction-only",
-          });
-      };
-      script.onerror = () => {
-        challengeError.textContent =
-          "Não foi possível carregar a verificação. Tente de novo.";
-      };
-      document.head.append(script);
-    })
+    .then(
+      (config: {
+        available: boolean;
+        siteKey: string;
+        fallbackEmail: string;
+      }) => {
+        fallbackEmail = config.fallbackEmail;
+        serviceAvailable = config.available;
+        if (!serviceAvailable) return;
+        if (!config.siteKey) throw new Error("Missing site key");
+        const script = document.createElement("script");
+        script.src =
+          "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.onload = () => {
+          if (window.turnstile)
+            widgetId = window.turnstile.render(widget, {
+              sitekey: config.siteKey,
+              size: widget.clientWidth < 300 ? "compact" : "normal",
+              language: "pt-br",
+              appearance: "interaction-only",
+            });
+        };
+        script.onerror = () => {
+          challengeError.textContent =
+            "Não foi possível carregar a verificação. Tente de novo.";
+        };
+        document.head.append(script);
+      },
+    )
     .catch(() => {
       challengeError.textContent =
         "Não foi possível carregar a verificação. Tente de novo.";
@@ -109,6 +118,10 @@ if (form) {
     const validationResults = fields.map((field) => validate(field));
     if (validationResults.includes(false)) {
       form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      return;
+    }
+    if (!serviceAvailable) {
+      showDeliveryError();
       return;
     }
     const data = new FormData(form);
@@ -150,22 +163,14 @@ if (form) {
       form.hidden = true;
       success.hidden = false;
       successTitle.focus({ preventScroll: true });
-      successTitle.scrollIntoView({
+      success.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
           : "smooth",
         block: "start",
       });
     } catch {
-      status.textContent = "Não foi possível enviar. Tente de novo";
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fallbackEmail)) {
-        status.append(" ou escreva para ");
-        const link = document.createElement("a");
-        link.href = `mailto:${fallbackEmail}`;
-        link.textContent = fallbackEmail;
-        status.append(link);
-      }
-      status.append(".");
+      showDeliveryError();
     } finally {
       submit.disabled = false;
       submit.querySelector(".btn__label")!.textContent = "Enviar mensagem";
