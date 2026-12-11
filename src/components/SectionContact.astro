@@ -129,7 +129,26 @@ const backgroundImages = {
         <p id="contact-success-label" class="type-label">
           [ MENSAGEM RECEBIDA ]
         </p>
-        <h3 id="contact-success-title" class="type-h2 mt-5" tabindex="-1">
+        <svg
+          class="success-mark mt-5"
+          viewBox="0 0 48 48"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle
+            class="success-circle"
+            cx="24"
+            cy="24"
+            r="21"
+            pathLength="100"
+          ></circle>
+          <path
+            class="success-check"
+            d="M14 24.5l7 7L34.5 17"
+            pathLength="100"
+          ></path>
+        </svg>
+        <h3 id="contact-success-title" class="type-h2 mt-4" tabindex="-1">
           Sua ideia chegou.
         </h3>
         <p id="contact-success-detail" class="type-body mt-4"></p>
@@ -226,6 +245,34 @@ const backgroundImages = {
     max-width: 42rem;
     animation: confirmation-enter 250ms ease-out both;
   }
+  #contact-success-label,
+  .success-mark {
+    color: var(--color-success);
+  }
+  .success-mark {
+    display: block;
+    width: 48px;
+    height: 48px;
+    stroke: currentColor;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .success-circle,
+  .success-check {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: success-draw 360ms ease-out forwards;
+  }
+  .success-check {
+    animation-duration: 240ms;
+    animation-delay: 360ms;
+  }
+  @keyframes success-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
   .contact-success h3:focus {
     outline: none;
   }
@@ -246,6 +293,11 @@ const backgroundImages = {
     .contact-success {
       animation: none;
     }
+    .success-circle,
+    .success-check {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
     .field input,
     .field textarea {
       transition: none;
@@ -254,6 +306,7 @@ const backgroundImages = {
   .contact {
     /* Keep the label and supporting copy legible over the photo. */
     --color-fg-muted: #2e231c;
+    --color-success: #344a2e;
     --contact-image: var(--limestone-wide);
     padding-block: calc(var(--section-space) * 1.5);
     padding-inline: clamp(1.25rem, 4.5vw, 4rem);
