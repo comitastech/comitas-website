@@ -122,7 +122,7 @@ export default {
         from: env.CONTACT_FROM_EMAIL,
         to: [email],
         subject: "Recebemos sua ideia — Comitas",
-        text: `Olá, ${name}!\n\nRecebemos sua mensagem e agradecemos por compartilhar sua ideia com a gente. Vamos responder em [prazo a definir].\n\n${summary}\n\nAté breve,\nComitas`,
+        text: `Olá, ${name}!\n\nRecebemos sua mensagem e agradecemos por compartilhar sua ideia com a gente. Vamos responder em até 5 dias úteis.\n\n${summary}\n\nAté breve,\nComitas`,
       }).catch(() => null);
       if (!confirmation?.ok)
         console.error(

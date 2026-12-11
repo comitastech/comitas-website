@@ -72,14 +72,14 @@ Conte sua ideia. Vamos pensar juntos no próximo passo.
 **Mescla Produtora.** Site institucional para produtora audiovisual. mesclaprod.me
 
 
-## Contato por e-mail — PROPOSTA
+## Contato por e-mail
 
 - Título: Tem uma ideia parada ou um processo travando a operação?
 - Apoio: Conte sua ideia. Vamos pensar juntos no próximo passo.
 - Campos: Nome; E-mail; Empresa (opcional); Sua ideia (de 20 a 2.000 caracteres).
 - Chamadas para o formulário: Entre em contato.
 - Ação: Enviar mensagem. Enviando: Enviando sua mensagem…
-- Sucesso: Sua ideia chegou. Enviamos uma confirmação para seu e-mail. Entre em contato.
+- Sucesso: Sua ideia chegou. Enviamos uma confirmação para seu e-mail. Vamos responder em até 5 dias úteis. Entre em contato.
 - Erro: Não foi possível enviar. Tente de novo. Quando configurado, também mostrar o endereço alternativo.
 - E-mail interno: assunto “Nova ideia de [nome]: [início da ideia]”; corpo com nome, e-mail, empresa e ideia; resposta para o e-mail informado.
-- E-mail de confirmação: “Olá, [nome]! Recebemos sua mensagem e agradecemos por compartilhar sua ideia com a gente. Vamos responder em [prazo a definir].” Seguido do resumo enviado e assinatura Comitas. O prazo precisa ser definido antes do envio real.
+- E-mail de confirmação: “Olá, [nome]! Recebemos sua mensagem e agradecemos por compartilhar sua ideia com a gente. Vamos responder em até 5 dias úteis.” Seguido do resumo enviado e assinatura Comitas.
