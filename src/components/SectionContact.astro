@@ -135,6 +135,7 @@ const backgroundImages = {
           fill="none"
           aria-hidden="true"
         >
+          <circle class="success-fill" cx="24" cy="24" r="21"></circle>
           <circle
             class="success-circle"
             cx="24"
@@ -246,7 +247,9 @@ const backgroundImages = {
     scroll-margin-top: calc(var(--header-height) + 2rem);
     animation: confirmation-enter 250ms ease-out both;
   }
-  #contact-success-label,
+  #contact-success-label {
+    color: var(--color-success-label);
+  }
   .success-mark {
     color: var(--color-success);
   }
@@ -258,6 +261,20 @@ const backgroundImages = {
     stroke-width: 1.25;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  .success-fill {
+    fill: currentColor;
+    fill-opacity: 0.12;
+    stroke: none;
+    animation: success-fill-enter 360ms ease-out both;
+  }
+  @keyframes success-fill-enter {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
   .success-circle,
   .success-check {
@@ -291,6 +308,9 @@ const backgroundImages = {
     .contact-success {
       animation: none;
     }
+    .success-fill {
+      animation: none;
+    }
     .success-circle,
     .success-check {
       animation: none;
@@ -304,7 +324,8 @@ const backgroundImages = {
   .contact {
     /* Keep the label and supporting copy legible over the photo. */
     --color-fg-muted: #2e231c;
-    --color-success: #344a2e;
+    --color-success: #4f7a3a;
+    --color-success-label: #344a2e;
     --contact-image: var(--limestone-wide);
     padding-block: calc(var(--section-space) * 1.5);
     padding-inline: clamp(1.25rem, 4.5vw, 4rem);
