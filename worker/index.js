@@ -1,5 +1,25 @@
 const TEST_SITE_KEY = "1x00000000000000000000AA";
 const TEST_SECRET = "1x0000000000000000000000000000000AA";
+const REQUIRED_CONTACT_CONFIG = [
+  "RESEND_API_KEY",
+  "CONTACT_TO_EMAIL",
+  "CONTACT_FROM_EMAIL",
+  "TURNSTILE_SITE_KEY",
+  "TURNSTILE_SECRET_KEY",
+];
+const isTestHost = (hostname) =>
+  hostname === "localhost" ||
+  hostname === "127.0.0.1" ||
+  hostname === "[::1]" ||
+  /^[a-z0-9-]+-comitas-website\.joaovitorwoliveira\.workers\.dev$/.test(
+    hostname,
+  );
+const missingConfig = (env) =>
+  REQUIRED_CONTACT_CONFIG.filter(
+    (name) => !env[name] || !String(env[name]).trim(),
+  );
+const reportMissing = (missing) =>
+  console.error(`Contact configuration missing: ${missing.join(", ")}`);
 const json = (data, status = 200) =>
   Response.json(data, {
     status,
@@ -12,13 +32,30 @@ const json = (data, status = 200) =>
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const testMode = isTestHost(url.hostname) && !env.RESEND_API_KEY;
     if (url.pathname === "/api/contact-config" && request.method === "GET") {
-      const siteKey =
-        env.TURNSTILE_SITE_KEY || (!env.RESEND_API_KEY ? TEST_SITE_KEY : "");
-      return json({ siteKey, fallbackEmail: env.CONTACT_FALLBACK_EMAIL || "" });
+      const missing = testMode ? [] : missingConfig(env);
+      if (missing.length) reportMissing(missing);
+      const siteKey = missing.length
+        ? ""
+        : testMode
+          ? TEST_SITE_KEY
+          : env.TURNSTILE_SITE_KEY;
+      return json({
+        available: missing.length === 0,
+        siteKey,
+        fallbackEmail: env.CONTACT_FALLBACK_EMAIL || "",
+      });
     }
     if (url.pathname !== "/api/contact") return env.ASSETS.fetch(request);
     if (request.method !== "POST") return json({ error: "method" }, 405);
+    if (!testMode) {
+      const missing = missingConfig(env);
+      if (missing.length) {
+        reportMissing(missing);
+        return json({ error: "unavailable" }, 503);
+      }
+    }
     if (
       request.headers.get("origin") !== url.origin ||
       !request.headers.get("content-type")?.startsWith("application/json")
@@ -63,8 +100,7 @@ export default {
       /[\r\n]/.test(name + email)
     )
       return json({ error: "validation" }, 400);
-    const secret =
-      env.TURNSTILE_SECRET_KEY || (!env.RESEND_API_KEY ? TEST_SECRET : "");
+    const secret = testMode ? TEST_SECRET : env.TURNSTILE_SECRET_KEY;
     if (
       !secret ||
       (env.RESEND_API_KEY &&
@@ -93,7 +129,7 @@ export default {
       (secret !== TEST_SECRET && verification.hostname !== url.hostname)
     )
       return json({ error: "challenge" }, 400);
-    if (!env.RESEND_API_KEY) {
+    if (testMode) {
       console.log("Contact test submission accepted; no email sent.");
       return json({ ok: true, testMode: true });
     }
