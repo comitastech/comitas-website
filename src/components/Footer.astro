@@ -10,45 +10,9 @@ import { site } from "../config/site";
 const year = new Date().getFullYear();
 const fullWidth = Astro.url.pathname === "/";
 
-// Layer geometry, as fractions of the wordmark's height. The official SVG
-// is 467.74 x 70 units (viewBox), so height = width x 70 / 467.74.
-const LOGO_RATIO = 467.74 / 70;
-const LAYERS = 3;
-
-/**
- * Two geometries, switched by CSS at the lg breakpoint:
- * - compact (desktop): the stack takes about 55-60% of the footer's height.
- *   The 30% step keeps the back strips suggestive of the letters while
- *   hiding the inner notch of the back layers' Λ (it starts at 38% of the
- *   letter height and would otherwise show as a tiny wedge); the front layer
- *   shows its top two thirds, so "COMITAS" reads at once.
- * - tall (small screens): the wordmark is short there, so the strips stay
- *   larger (45% step) to remain readable.
- */
-const geometry = (step: number, visibleFront: number) => {
-  const height = step * (LAYERS - 1) + visibleFront; // in logo heights
-  return {
-    "--step": step.toFixed(3),
-    "--stack-h": height.toFixed(4),
-    "--ratio": `${LOGO_RATIO.toFixed(4)} / ${height.toFixed(4)}`,
-  };
-};
-const tall = geometry(0.45, 0.78);
-const compact = geometry(0.3, 0.67);
-const toStyle = (vars: Record<string, string>, suffix = "") =>
-  Object.entries(vars)
-    .map(([k, v]) => `${k}${suffix}: ${v}`)
-    .join("; ");
-
-// Top of the letters inside the SVG: the round letters reach y = -65.84 in
-// a viewBox that starts at -67 and is 70 tall.
-const LETTER_TOP = ((67 - 65.84) / 70) * 100; // % of the logo height
-
-// i = 0 is the back layer (darkest, highest).
-const layers = Array.from({ length: LAYERS }, (_, i) => ({
-  i,
-  front: i === LAYERS - 1,
-}));
+// Offsets use the same coordinate system as the unchanged wordmark.
+// The rear echo is shorter than the middle one on both layouts.
+const layers = ["back", "middle", "front"];
 ---
 
 <footer
@@ -102,18 +66,24 @@ const layers = Array.from({ length: LAYERS }, (_, i) => ({
       </p>
     </div>
 
-    <div
-      class="stack mt-14 md:mt-16"
-      style={`${toStyle(tall, "-sm")}; ${toStyle(compact, "-lg")}; --letter-top: ${LETTER_TOP.toFixed(3)}%`}
-      data-reveal="edge"
-    >
-      {layers.map((layer, i) => (
-        <div class:list={["layer", `layer--${i}`]} style={`--i: ${layer.i}`}>
+    <div class="stack mt-14 md:mt-16" data-reveal="edge">
+      {layers.map((layer) => (
+        <div class:list={["layer", `layer--${layer}`]}>
+          {layer !== "back" && (
+            <svg
+              class="contour"
+              viewBox="-1 -67 467.74 70"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M-2 -54H2 Q12 -68.3 32.18 -68.3 Q52 -68.3 62 -54 H81 Q92 -68.3 112.5 -68.3 Q133 -68.3 144 -54 H152 V-66.5 H407 V-60 H419 Q426 -68.3 439.18 -68.3 Q453 -68.3 461 -60 H468 V4 H-2Z" />
+            </svg>
+          )}
           <Wordmark
             class="layer-logo"
-            role={layer.front ? "img" : undefined}
-            aria-label={layer.front ? site.name : undefined}
-            aria-hidden={layer.front ? undefined : "true"}
+            role={layer === "front" ? "img" : undefined}
+            aria-label={layer === "front" ? site.name : undefined}
+            aria-hidden={layer === "front" ? undefined : "true"}
           />
         </div>
       ))}
@@ -206,10 +176,11 @@ const layers = Array.from({ length: LAYERS }, (_, i) => ({
     position: relative;
     width: 102%;
     margin-inline-start: -1%;
-    --step: var(--step-sm);
-    --stack-h: var(--stack-h-sm);
-    --ratio: var(--ratio-sm);
-    aspect-ratio: var(--ratio);
+    --rear: 26;
+    --middle: 21;
+    --front: 54;
+    --height: calc(var(--rear) + var(--middle) + var(--front));
+    aspect-ratio: 467.74 / var(--height);
   }
 
   /* Keep the full-width footer's wordmark aligned to the content grid. */
@@ -220,63 +191,63 @@ const layers = Array.from({ length: LAYERS }, (_, i) => ({
 
   @media (width >= 64rem) {
     .stack {
-      --step: var(--step-lg);
-      --stack-h: var(--stack-h-lg);
-      --ratio: var(--ratio-lg);
-      /* Leave room above the wordmark for the footer links and legal line. */
-      margin-block-start: clamp(5.5rem, 9vw, 8rem);
+      --rear: 21;
+      --middle: 15.5;
+      --front: 49;
+      margin-block-start: clamp(4rem, 6vw, 6rem);
     }
   }
 
-  /* Each layer: the official wordmark (unchanged SVG, fill set by CSS) on
-     top of a band in the surface color that starts at the top of its letters
-     and runs past the footer's bottom edge. The band hides everything behind
-     the layer, so of each back layer only the strip above the next one shows
-     (strata), and letter counters show the dark background. */
   .layer {
     position: absolute;
-    top: calc(var(--i) * var(--step) / var(--stack-h) * 100%);
+    top: calc(var(--offset) / var(--height) * 100%);
     left: 0;
     width: 100%;
     transition: transform 700ms var(--ease-out);
   }
 
-  .layer:not(.layer--0)::before {
-    content: "";
+  /* The dark backing follows the curves of C, O and S. It moves with
+     each copy, keeping a narrow gap even while the layers separate. */
+  .contour {
     position: absolute;
-    inset-inline: -2px;
-    top: var(--letter-top);
-    height: 400%;
-    background-color: var(--color-inverse);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: var(--color-inverse);
   }
 
   .layer :global(.layer-logo) {
-    position: relative; /* paints above the band */
+    position: relative;
     display: block;
     width: 100%;
     height: auto;
   }
 
-  .layer--0 :global(path) {
-    fill: var(--color-layer-back);
+  .layer :global(.layer-logo path) {
+    fill: var(--ink);
   }
 
-  .layer--1 :global(path) {
-    fill: var(--color-fg-subtle);
+  .layer--back {
+    --offset: 0;
+    --ink: #4b4945;
   }
 
-  .layer--2 :global(path) {
-    fill: var(--color-layer-front);
-  }
-
-  .layer--1 {
+  .layer--middle {
+    --offset: var(--rear);
+    --ink: #96928b;
     transition-delay: 60ms;
   }
 
-  /* Before the footer is in view (JS only): stacked into one block. */
+  .layer--front {
+    --offset: calc(var(--rear) + var(--middle));
+    --ink: var(--color-layer-front);
+  }
+
   :global(html.js) .stack:not(.is-in) .layer {
-    /* Moved down onto the front layer (% of the layer's own height). */
-    transform: translateY(calc((2 - var(--i)) * var(--step) * 100%));
+    transform: translateY(
+      calc((var(--rear) + var(--middle) - var(--offset)) / 70 * 100%)
+    );
     transition: none;
   }
 
