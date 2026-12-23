@@ -44,7 +44,7 @@ Exemplos ilustrativos, sem atribuição a clientes.
 
 **O que você quer resolver?**
 
-Conte o que está acontecendo. Respondemos por e-mail em até 5 dias úteis.
+Conte o que está acontecendo, o que atrapalha seu dia a dia ou a solução que você tem em mente.
 
 ## Rodapé
 © 2026 Comitas. Todos os direitos reservados. · Brasil · Contato
