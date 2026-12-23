@@ -1,0 +1,192 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const hatch = `url(#hatch-${id})`;
+---
+
+<svg
+  viewBox="0 0 540 365"
+  fill="none"
+  aria-hidden="true"
+  stroke="currentColor"
+  stroke-width="1.45"
+  stroke-linejoin="round"
+>
+  <defs>
+    <pattern
+      id={`hatch-${id}`}
+      width="5"
+      height="5"
+      patternUnits="userSpaceOnUse"
+    >
+      <path d="M0 5L5 0" stroke-width=".7" />
+    </pattern>
+  </defs>
+  <g stroke-width=".75" stroke="#928f85">
+    <path
+      d="M36 48H504M36 316H504M80 16V346M460 16V346"
+      stroke-dasharray="3 5"
+    />
+    <path d="M70 48h20M80 38v20M450 48h20M460 38v20M70 316h20M80 306v20M450 316h20M460 306v20" />
+  </g>
+  {id === "systems" && (
+    <g>
+      <path d="M82 102v139l168 84 202-104V87" stroke-dasharray="5 6" />
+      <path fill={hatch} d="M82 235l168 84 202-104v11L250 330 82 246z" />
+      <path fill="var(--color-bg)" d="M82 235l202-104 168 84-202 104z" />
+      <g transform="matrix(1 .5 -1 .515 284 131)">
+        <rect x="16" y="16" width="136" height="168" fill={hatch} />
+        {[36, 60, 84, 108, 132].map((y) => (
+          <rect x="31" y={y} width="106" height="17" fill="var(--color-bg)" />
+        ))}
+        <path d="M63 36V149M102 36V149" />
+      </g>
+      <path fill={hatch} d="M82 169l168 84 202-104v10L250 263 82 179z" />
+      <path fill="var(--color-bg)" d="M82 169l202-104 168 84-202 104z" />
+      <g transform="matrix(1 .5 -1 .515 284 65)">
+        <path d="M84 22V103M84 136V151H36V178M84 151H132V178" />
+        <path class="ink" d="M84 102l18 18-18 18-18-18z" />
+      </g>
+      <path fill={hatch} d="M82 103l168 84 202-104v10L250 197 82 113z" />
+      <path fill="var(--color-bg)" d="M82 103L284 0l168 83-202 104z" />
+      <g transform="matrix(1 .5 -1 .515 284 0)">
+        <rect x="16" y="17" width="136" height="168" rx="4" />
+        <path d="M16 40H152M55 40V185M68 61H124M68 70H101M68 135H133M68 145H119" />
+        {[26, 35, 44].map((x) => (
+          <circle cx={x} cy="29" r="2" />
+        ))}
+        <rect x="69" y="82" width="67" height="38" fill={hatch} />
+        <rect class="ink" x="69" y="156" width="39" height="14" />
+      </g>
+      <path
+        d="M372 42H460M371 127H460M372 196H460M460 42V196M456 46l8-8M456 131l8-8M456 200l8-8"
+        stroke-width="1"
+      />
+    </g>
+  )}
+  {id === "agents" && (
+    <g>
+      <circle cx="268" cy="182" r="110" stroke-dasharray="4 6" />
+      <path d="M172 182H205M329 182H363V102H403M363 182V264H403" />
+      <path fill={hatch} d="M34 146h130v82H76l-20 17v-17H34z" />
+      <path fill="var(--color-bg)" d="M42 138h130v82H84l-20 17v-17H42z" />
+      <path d="M63 163h87m-87 15h73m-73 15h55" />
+      <circle cx="268" cy="182" r="68" fill="var(--color-bg)" />
+      <circle cx="268" cy="182" r="57" fill={hatch} />
+      <path
+        class="ink"
+        d="M268 128Q272 178 322 182Q272 186 268 236Q264 186 214 182Q264 178 268 128Z"
+      />
+      <path d="M268 114V48M268 250V316" stroke-dasharray="3 6" />
+      {[102, 264].map((y, i) => (
+        <g transform={`translate(404 ${y - 42})`}>
+          <rect width="91" height="84" fill="var(--color-bg)" />
+          <path d="M14 58H76M14 68H54" />
+          {i === 0 ? (
+            <path
+              d="M18 28l12 12 24-24"
+              stroke="var(--color-accent)"
+              stroke-width="5"
+            />
+          ) : (
+            <>
+              <circle cx="45" cy="22" r="10" />
+              <path d="M25 48C25 29 65 29 65 48Z" fill={hatch} />
+            </>
+          )}
+        </g>
+      ))}
+      <circle class="ink" cx="363" cy="182" r="5" />
+    </g>
+  )}
+  {id === "products" && (
+    <g>
+      {[44, 208, 372].map((x, i) => (
+        <g transform={`translate(${x} 56) skewY(-12)`}>
+          <rect width="124" height="260" x="-7" y="6" rx="16" fill={hatch} />
+          <rect width="124" height="260" rx="16" fill="var(--color-bg)" />
+          <path d="M44 13H80M44 247H80M14 34H76M14 44H62" />
+          {i === 0 && (
+            <>
+              <rect x="14" y="64" width="96" height="95" fill={hatch} />
+              <path d="M14 173H89M14 184H73" />
+            </>
+          )}
+          {i === 1 &&
+            [71, 103, 135, 167].map((y) => (
+              <g>
+                <rect x="14" y={y} width="20" height="20" fill={hatch} />
+                <path d={`M43 ${y + 6}h62m-62 8h42`} />
+              </g>
+            ))}
+          {i === 2 && (
+            <>
+              <circle cx="62" cy="121" r="37" />
+              <path
+                d="M40 120l15 15 28-30"
+                stroke="var(--color-accent)"
+                stroke-width="5"
+              />
+            </>
+          )}
+          <rect
+            x="14"
+            y="206"
+            width="96"
+            height="23"
+            class:list={[i === 1 && "ink"]}
+          />
+          {i < 2 && <path d="M124 136h30m-8-7 8 7-8 7" />}
+        </g>
+      ))}
+    </g>
+  )}
+  {id === "sites" && (
+    <g>
+      <rect x="65" y="65" width="365" height="240" rx="6" fill={hatch} />
+      <rect
+        x="75"
+        y="55"
+        width="365"
+        height="240"
+        rx="6"
+        fill="var(--color-bg)"
+      />
+      {[95, 107, 119].map((x) => (
+        <circle cx={x} cy="71" r="2.8" />
+      ))}
+      <path d="M75 88H440M103 136H221M103 148H200M103 184H221M103 194H196M103 204H208" />
+      <rect class="ink" x="103" y="234" width="65" height="21" />
+      <rect x="255" y="115" width="152" height="152" />
+      <circle cx="302" cy="161" r="26" class="ink" />
+      <path d="M255 267l68-88 21 27 29-45 34 43v63Z" fill={hatch} />
+      <rect x="367" y="121" width="108" height="210" rx="14" fill={hatch} />
+      <rect
+        x="375"
+        y="115"
+        width="108"
+        height="210"
+        rx="14"
+        fill="var(--color-bg)"
+      />
+      <path d="M413 127H445M391 147H459M391 158H441M391 184H465M391 194H437" />
+      <rect class="ink" x="391" y="210" width="48" height="15" />
+      <rect x="391" y="240" width="75" height="66" fill={hatch} />
+    </g>
+  )}
+</svg>
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 25rem;
+    overflow: visible;
+  }
+  .ink {
+    fill: var(--color-accent);
+    stroke: var(--color-accent);
+  }
+</style>

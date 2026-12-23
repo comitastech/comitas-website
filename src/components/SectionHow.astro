@@ -1,67 +1,167 @@
 ---
-/**
- * Section 3, "Como trabalhamos" (docs/copy.md): four steps, each with its
- * own technical figure (FIG_ 02 to FIG_ 05).
- */
-import SectionLabel from "./SectionLabel.astro";
-import FigureFrame from "./figures/FigureFrame.astro";
-import FigConversa from "./figures/FigConversa.astro";
-import FigDesenho from "./figures/FigDesenho.astro";
-import FigConstrucao from "./figures/FigConstrucao.astro";
-import FigEvolucao from "./figures/FigEvolucao.astro";
-
+import { Image } from "astro:assets";
+import capital from "../assets/band/capital.webp";
+import CapitalGuides from "./band/CapitalGuides.astro";
 const steps = [
-  {
-    title: "Conversa.",
-    text: "Você explica a ideia do jeito que ela está hoje. Não precisa de documento.",
-    fig: { number: 2, name: "conversa", Component: FigConversa },
-  },
-  {
-    title: "Desenho.",
-    text: "Decidimos juntos o que vem primeiro e deixamos tudo combinado por escrito.",
-    fig: { number: 3, name: "desenho", Component: FigDesenho },
-  },
-  {
-    title: "Construção.",
-    text: "Entregas curtas, que você testa a cada etapa.",
-    fig: { number: 4, name: "construção", Component: FigConstrucao },
-  },
-  {
-    title: "Evolução.",
-    text: "Depois que entra no ar, o sistema acompanha o negócio.",
-    fig: { number: 5, name: "evolução", Component: FigEvolucao },
-  },
+  [
+    "Conversa",
+    "Você mostra como o trabalho acontece hoje. A gente pergunta onde emperra e o que precisa continuar funcionando.",
+  ],
+  [
+    "Desenho",
+    "Juntos, escolhemos o primeiro problema a resolver. Você recebe por escrito o que vamos construir, quanto custa e quando fica pronto.",
+  ],
+  [
+    "Construção",
+    "Entregamos uma parte de cada vez. Sua equipe testa com situações do dia a dia e nos diz o que precisa mudar.",
+  ],
+  [
+    "Evolução",
+    "Com o sistema no ar, acompanhamos o uso e definimos com você os próximos ajustes.",
+  ],
 ];
 ---
 
-<section class="container-page" aria-labelledby="como-trabalhamos">
-  <div class="section-space border-t border-line">
-    <div class="grid-12" data-reveal>
-      <SectionLabel
-        index={3}
-        as="h2"
-        id="como-trabalhamos"
-        class="rv col-span-12"
-      >
-        Como trabalhamos
-      </SectionLabel>
+<section
+  class="chapter process"
+  id="como-trabalhamos"
+  aria-labelledby="process-title"
+>
+  <div class="container-page">
+    <div class="opening">
+      <p class="folio">Como trabalhamos</p>
+      <h2 class="editorial" id="process-title">
+        Você participa de cada etapa.
+      </h2>
+      <div class="capital" aria-hidden="true" data-reveal>
+        <Image
+          src={capital}
+          widths={[540, 864, 1280]}
+          sizes="(min-width: 768px) 53vw, 100vw"
+          alt=""
+          loading="lazy"
+          quality={75}
+        />
+        <CapitalGuides />
+      </div>
     </div>
-    <ol class="mt-12 grid grid-cols-1 gap-x-(--gutter) gap-y-16 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-      {steps.map((step) => (
-        <li class="flex flex-col" data-reveal>
-          <FigureFrame number={step.fig.number} name={step.fig.name}>
-            <step.fig.Component />
-          </FigureFrame>
-          <div class="rv mt-8 flex flex-col gap-3" style="--rv-i: 2">
-            <h3 class="type-h3">{step.title}</h3>
-            <p class="type-body max-w-[32ch] text-fg-muted">{step.text}</p>
+    <ol>
+      {steps.map(([title, text], i) => (
+        <li>
+          <span class="type-caption" aria-hidden="true">
+            0{i + 1}
+          </span>
+          <div>
+            <h3>{title}</h3>
+            <p>{text}</p>
           </div>
         </li>
       ))}
     </ol>
   </div>
 </section>
-
-<script>
-  import "../scripts/reveal";
-</script>
+<style>
+  .process {
+    background: #20211e;
+    color: var(--color-bg);
+    overflow: clip;
+  }
+  .container-page {
+    display: grid;
+    grid-template-columns: 1fr 45%;
+    gap: 9%;
+  }
+  h2 {
+    margin-top: 2rem;
+    max-width: 14ch;
+  }
+  .opening {
+    position: relative;
+  }
+  .capital {
+    position: absolute;
+    right: 0;
+    bottom: calc(-1 * clamp(4.25rem, 8.6vw, 8.5rem));
+    width: 128%;
+    --capital-guide-ink: #ccc5b3;
+    mask-image:
+      linear-gradient(to left, transparent, #000 14%, #000 92%, transparent),
+      linear-gradient(transparent, #000 22%);
+    mask-composite: intersect;
+    background: #20211e;
+  }
+  .capital img {
+    width: 100%;
+    filter: grayscale(1) contrast(1.16);
+    mix-blend-mode: screen;
+    opacity: 0.78;
+  }
+  .capital :global(svg) {
+    opacity: 0.45;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 2.9rem 1fr;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid #54544c;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  li span {
+    color: #f58b62;
+  }
+  h3 {
+    font-size: clamp(1.48rem, 2.05vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  li p {
+    font-size: 1.025rem;
+    line-height: 1.56;
+    letter-spacing: -0.01em;
+    color: #cbc9c2;
+    max-width: 43ch;
+    margin-top: 0.85rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .capital:not(.is-in) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .capital {
+      transition:
+        opacity 580ms ease,
+        transform 600ms var(--ease-out);
+    }
+  }
+  @media (width < 56rem) {
+    .container-page {
+      grid-template-columns: 1fr;
+      gap: 2.8rem;
+    }
+    .opening {
+      display: contents;
+    }
+    .capital {
+      position: relative;
+      order: 3;
+      bottom: auto;
+      margin: 0 0 -6rem -10%;
+      width: 120%;
+      mask-image: linear-gradient(transparent, #000 20%);
+      mask-composite: add;
+    }
+    h2 {
+      margin-top: -1rem;
+    }
+    li {
+      grid-template-columns: 2rem 1fr;
+    }
+    .process {
+      padding-bottom: 6rem;
+    }
+  }
+</style>

@@ -2,42 +2,160 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import HeroIllustration from "../components/HeroIllustration.astro";
-import SectionBand from "../components/SectionBand.astro";
+import SectionQuestions from "../components/SectionQuestions.astro";
 import SectionContact from "../components/SectionContact.astro";
 import SectionHow from "../components/SectionHow.astro";
 import SectionWhat from "../components/SectionWhat.astro";
-import SectionWho from "../components/SectionWho.astro";
 import { contactHref, site } from "../config/site";
-
-// Copy: docs/copy.md, "1. Topo". The H1 shows the same sentence split into
-// its two lines ("DO MESMO / LADO DA MESA.").
-const title = "Do mesmo lado da mesa.";
 ---
 
-<BaseLayout title={`Comitas · ${title}`} description={site.heroLead}>
-  <section class="container-page" aria-labelledby="hero-title">
-    <div class="grid-12 items-center gap-y-14 pt-10 pb-(--section-space) lg:min-h-[calc(100svh-5rem)] lg:pt-0">
-      <div class="col-span-12 flex flex-col items-start md:col-span-9 lg:col-span-6">
-        <h1 id="hero-title" class="type-display">
-          <span class="block">Do mesmo</span>
-          <span class="block">lado da mesa.</span>
-        </h1>
-        <p class="type-body-lg mt-6 max-w-[34ch] text-fg-muted">
-          {site.heroLead}
-        </p>
-        <Button class="mt-10" href={contactHref} arrow="right">
-          Entre em contato
-        </Button>
+<BaseLayout
+  title="Comitas · Software sob medida e agentes de IA"
+  description={site.heroLead}
+>
+  <section class="cover" aria-labelledby="hero-title">
+    <div class="scene">
+      <div class="container-page">
+        <div class="intro">
+          <h1 id="hero-title" class="editorial">
+            Seu negócio
+            <br /> dita as regras.
+          </h1>
+          <p class="lead">{site.heroLead}</p>
+          <Button href={contactHref} arrow="external">
+            Entre em contato
+          </Button>
+        </div>
       </div>
-      <div class="col-span-12 sm:col-span-10 sm:col-start-2 md:col-span-8 md:col-start-3 lg:col-span-6 lg:col-start-7">
-        <HeroIllustration />
-      </div>
+      <HeroIllustration />
     </div>
   </section>
-
-  <SectionWho />
-  <SectionHow />
-  <SectionBand />
   <SectionWhat />
+  <SectionHow />
+  <SectionQuestions />
   <SectionContact />
 </BaseLayout>
+<script>
+  const cover = document.querySelector<HTMLElement>(".cover")!;
+  const scene = cover.querySelector<HTMLElement>(".scene")!;
+  let distance = 0;
+  let progress = -1;
+
+  // The cover starts directly below the sticky header. Native scrolling
+  // drives both the hold and the drawing, including on the way back up.
+  function draw() {
+    const next = distance
+      ? Math.min(1, Math.max(0, window.scrollY / distance))
+      : 0;
+    if (next === progress) return;
+    progress = next;
+    scene.style.setProperty("--drawing", String(progress));
+  }
+
+  const resize = new ResizeObserver(() => {
+    distance = (cover.offsetHeight - scene.offsetHeight) * 0.85;
+    draw();
+  });
+  resize.observe(cover);
+  resize.observe(scene);
+  window.addEventListener("scroll", draw, { passive: true });
+</script>
+<style>
+  /* Leave a short final hold after all the arches are visible. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .cover::after {
+      content: "";
+      display: block;
+      height: clamp(9rem, 24svh, 14rem);
+    }
+    .scene {
+      position: sticky;
+      top: calc(var(--header-height) + 1px);
+    }
+  }
+  .scene {
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    /* Establish the illustration's containing block even without sticky. */
+    contain: layout;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 120rem;
+    margin: auto;
+  }
+  .intro {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(5rem, 8vw, 9.25rem);
+    width: fit-content;
+  }
+  h1 {
+    margin: 0 0 1.85rem;
+    font-size: min(6.55vw, 6.5rem);
+    line-height: 1.015;
+    letter-spacing: -0.05em;
+  }
+  .lead {
+    max-width: 26rem;
+    font-size: clamp(1.06rem, 1.38vw, 1.3rem);
+    line-height: 1.48;
+    letter-spacing: -0.023em;
+    color: #494942;
+    text-wrap: pretty;
+  }
+  .intro :global(.btn) {
+    margin-top: 2.35rem;
+    font-size: 0.82rem;
+    height: 3.25rem;
+    padding-inline: 1.4rem;
+    gap: 1.85rem;
+  }
+  .intro :global(.btn__arrow) {
+    width: 19px;
+    height: 19px;
+  }
+  @media (width >= 79rem) {
+    .scene {
+      min-height: min(46vw, 55rem);
+      display: grid;
+      align-items: center;
+    }
+  }
+  @media (width < 85rem) {
+    .intro {
+      padding-block: 5rem;
+    }
+  }
+  @media (width < 79rem) {
+    .lead {
+      max-width: 22rem;
+    }
+  }
+  @media (width < 60rem) {
+    .intro {
+      padding-block: 4rem 7rem;
+    }
+
+    .lead {
+      max-width: 20rem;
+    }
+  }
+  @media (width < 48rem) {
+    .intro {
+      padding-block: clamp(3rem, 7svh, 4rem) 0;
+    }
+    h1 {
+      font-size: min(14.2vw, 5.5rem);
+      margin-bottom: 1.35rem;
+    }
+    .lead {
+      max-width: 26rem;
+      font-size: 1.025rem;
+    }
+    .intro :global(.btn) {
+      height: 3rem;
+      margin-top: 1.6rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>
