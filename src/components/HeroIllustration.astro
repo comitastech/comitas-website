@@ -24,6 +24,7 @@ const arches = [
     sizes="(max-width: 760px) 124vw, 72vw"
     quality={84}
     alt=""
+    decoding="sync"
     loading="eager"
     fetchpriority="high"
   />
@@ -52,8 +53,8 @@ const arches = [
     </g>
     <g class="framework" stroke="currentColor">
       <g stroke-width="1.5" stroke-dasharray="6 7">
-        <path d="M204 730L1550 341M204 737L1540 912M204 734L1536 988M200 780L1358 -30" />
-        {[344, 381, 431, 511, 631, 827, 1139, 1328].map((x) => (
+        <path d="M231 729L1550 341M231 739L1540 912M231 746L1536 988M228 761L1358 -30" />
+        {[511, 631, 827, 1139, 1328].map((x) => (
           <path d={`M${x} ${Math.max(80, 780 - x * 0.65)}V946`} />
         ))}
       </g>
@@ -122,6 +123,11 @@ const arches = [
       to {
         stroke-dashoffset: 0;
       }
+    }
+  }
+  @media (width > 120rem) {
+    .plate {
+      mask-image: linear-gradient(to left, transparent, black 13%);
     }
   }
   @media (width < 79rem) {
