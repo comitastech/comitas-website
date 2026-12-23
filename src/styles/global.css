@@ -40,15 +40,15 @@
 @theme static {
   /* Colors ---------------------------------------------------------------- */
   --color-*: initial;
-  --color-bg: #f9f9f9; /* page background */
+  --color-bg: #f8f7f2; /* page background */
   --color-surface: #ffffff; /* cards, if any */
-  --color-fg: #020202; /* main text */
+  --color-fg: #1c1c19; /* main text */
   --color-fg-muted: #5c5855; /* secondary text (AA on bg) */
   --color-fg-subtle: #8a8380; /* large or decorative text only */
   --color-border: #b8b3b0; /* button borders, rules */
-  --color-line: #eeeeee; /* light dividers */
-  --color-inverse: #101010; /* footer, primary button */
-  --color-on-inverse: #f9f9f9;
+  --color-line: #d6d4cb; /* light dividers */
+  --color-inverse: #1c1c19; /* footer, primary button */
+  --color-on-inverse: #f8f7f2;
   --color-layer-back: #3d3a39; /* back layer of the footer wordmark */
   --color-layer-front: #e9e6e2; /* front layer: warm off-white, not bg */
 
@@ -57,7 +57,7 @@
    * Alternatives under test: #2f4bff (electric blue), #5b6b2f (olive).
    * Use sparingly: one detail per screen, never large blocks.
    */
-  --color-accent: #ff4f00;
+  --color-accent: #ef5026;
 
   /* Derived tones for content on dark (inverse) surfaces. */
   --color-on-inverse-muted: color-mix(
@@ -79,7 +79,7 @@
   --font-mono: var(--font-geist-mono);
 
   /* Type scale -------------------------------------------------------------
-   * Fluid between a 375px and a 1440px viewport. */
+   * Fluid between a 375px and a 1560px viewport. */
   --text-*: initial;
 
   /* Hero title only: one step above H1 (about +18% on desktop). Sized so
@@ -127,7 +127,7 @@
   --radius-panel: 12px;
 
   /* Layout ---------------------------------------------------------------- */
-  --container-page: 1440px;
+  --container-page: 1560px;
 
   /* Motion ---------------------------------------------------------------- */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
@@ -158,9 +158,9 @@
 
 @media (width >= 64rem) {
   :root {
-    --page-margin: 40px;
+    --page-margin: min(5.4vw, 84px);
     --section-space: 96px;
-    --header-height: 5rem;
+    --header-height: 5.5rem;
   }
 }
 
@@ -213,7 +213,7 @@
 
 /* Layout ------------------------------------------------------------------ */
 
-/* Page container: 1440px max, including the side margins. */
+/* Page container: 1560px max, including the side margins. */
 @utility container-page {
   width: 100%;
   max-width: var(--container-page);
@@ -358,5 +358,96 @@
     &::after {
       transition: none;
     }
+  }
+}
+
+/* The serif is reserved for the editorial titles. */
+.editorial {
+  font-family: var(--font-newsreader);
+  font-size: clamp(2.9rem, 5.3vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.047em;
+  text-wrap: balance;
+}
+.editorial em {
+  font-weight: 380;
+  letter-spacing: -0.035em;
+}
+.folio {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.folio::before {
+  content: "";
+  width: 1.8rem;
+  height: 1px;
+  background: var(--color-accent);
+}
+.chapter {
+  padding-block: clamp(4.25rem, 8.6vw, 8.5rem);
+}
+html section.chapter[id] {
+  scroll-margin-top: var(--header-height);
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.fold {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+  padding-block: 1.45rem;
+  transition: color 150ms;
+}
+.fold::after {
+  content: "";
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  background:
+    linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,
+    linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat;
+  transition: transform 240ms var(--ease-out);
+}
+[open] > .fold::after {
+  color: var(--color-accent);
+  transform: rotate(45deg);
+}
+.fold:is(:hover, :focus-visible) {
+  color: #a53516;
+}
+.fold:active {
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > .answer {
+    animation: unfold 320ms var(--ease-out);
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold,
+  .fold::after {
+    transition: none;
   }
 }

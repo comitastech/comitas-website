@@ -1,0 +1,76 @@
+---
+const questions = [
+  [
+    "Preciso chegar com o projeto definido?",
+    "Pode começar com um exemplo. Uma tarefa que demora demais ou uma planilha que só uma pessoa entende já dá uma boa primeira conversa.",
+  ],
+  [
+    "Vocês trabalham com pequenas empresas?",
+    "Sim. Trabalhamos com pequenas e médias empresas. Juntos, definimos uma primeira entrega que faça sentido para o tamanho da sua equipe.",
+  ],
+  [
+    "Dá para aproveitar o sistema que já uso?",
+    "Depende de como ele permite acessar os dados. Podemos avaliar uma integração para que sua equipe continue usando o que já funciona.",
+  ],
+  [
+    "Quanto custa e quanto tempo leva?",
+    "Depende do que precisa ficar pronto primeiro, de quantas telas o projeto envolve e das integrações necessárias. Com isso definido, apresentamos um orçamento e um prazo antes de começar.",
+  ],
+];
+---
+
+<section
+  class="container-page chapter"
+  id="duvidas"
+  aria-labelledby="questions-title"
+>
+  <div>
+    <p class="folio">03 / Dúvidas</p>
+    <h2 id="questions-title" class="editorial">
+      Antes de <em>começar</em>
+    </h2>
+  </div>
+  <div>
+    {questions.map(([question, answer]) => (
+      <details>
+        <summary class="fold">{question}</summary>
+        <p class="answer">{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 39% 1fr;
+    gap: 8%;
+  }
+  h2 {
+    max-width: 10ch;
+    margin-top: 1.9rem;
+  }
+  summary {
+    font-size: clamp(1.2rem, 1.56vw, 1.55rem);
+  }
+  details {
+    border-top: 1px solid var(--color-line);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .answer {
+    max-width: 55ch;
+    padding: 0 1rem 1.7rem 0;
+    line-height: 1.6;
+    color: var(--color-fg-muted);
+  }
+  @media (width < 48rem) {
+    section {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    h2 {
+      max-width: none;
+    }
+  }
+</style>

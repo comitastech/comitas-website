@@ -2,42 +2,277 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import HeroIllustration from "../components/HeroIllustration.astro";
-import SectionBand from "../components/SectionBand.astro";
+import SectionQuestions from "../components/SectionQuestions.astro";
 import SectionContact from "../components/SectionContact.astro";
 import SectionHow from "../components/SectionHow.astro";
 import SectionWhat from "../components/SectionWhat.astro";
-import SectionWho from "../components/SectionWho.astro";
 import { contactHref, site } from "../config/site";
-
-// Copy: docs/copy.md, "1. Topo". The H1 shows the same sentence split into
-// its two lines ("DO MESMO / LADO DA MESA.").
-const title = "Do mesmo lado da mesa.";
 ---
 
-<BaseLayout title={`Comitas · ${title}`} description={site.heroLead}>
-  <section class="container-page" aria-labelledby="hero-title">
-    <div class="grid-12 items-center gap-y-14 pt-10 pb-(--section-space) lg:min-h-[calc(100svh-5rem)] lg:pt-0">
-      <div class="col-span-12 flex flex-col items-start md:col-span-9 lg:col-span-6">
-        <h1 id="hero-title" class="type-display">
-          <span class="block">Do mesmo</span>
-          <span class="block">lado da mesa.</span>
-        </h1>
-        <p class="type-body-lg mt-6 max-w-[34ch] text-fg-muted">
-          {site.heroLead}
-        </p>
-        <Button class="mt-10" href={contactHref} arrow="right">
-          Entre em contato
-        </Button>
+<BaseLayout
+  title="Comitas · Software sob medida e agentes de IA"
+  description={site.heroLead}
+>
+  <section class="cover" aria-labelledby="hero-title">
+    <div class="scene">
+      <div class="container-page">
+        <div class="intro">
+          <p class="folio">
+            <svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              stroke="var(--color-accent)"
+              stroke-width="2.4"
+            >
+              {Array.from({ length: 8 }, (_, i) => (
+                <path d="M12 0V24" transform={`rotate(${22.5 * i} 12 12)`} />
+              ))}
+            </svg>
+            Estúdio de software
+          </p>
+          <h1 id="hero-title" class="editorial">
+            Seu negócio
+            <br />
+            <em>
+              dita as regras<span>.</span>
+            </em>
+          </h1>
+          <p class="lead">{site.heroLead}</p>
+          <Button href={contactHref} arrow="external">
+            Entre em contato
+          </Button>
+        </div>
       </div>
-      <div class="col-span-12 sm:col-span-10 sm:col-start-2 md:col-span-8 md:col-start-3 lg:col-span-6 lg:col-start-7">
-        <HeroIllustration />
+      <HeroIllustration />
+    </div>
+    <div class="strip">
+      <div class="container-page">
+        <a class="link" href="#o-que-fazemos">
+          <svg
+            width="16"
+            height="18"
+            viewBox="0 0 16 18"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+          >
+            <path d="M8 1v15m-6-6 6 6 6-6" />
+          </svg>
+          Explorar
+        </a>
+        <p>
+          Fig. 01 <span>/</span> Aqueduto
+        </p>
+        <button type="button" aria-pressed="false" hidden>
+          Desenho técnico
+          <span class="switch" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </section>
-
-  <SectionWho />
-  <SectionHow />
-  <SectionBand />
   <SectionWhat />
+  <SectionHow />
+  <SectionQuestions />
   <SectionContact />
 </BaseLayout>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".strip button")!;
+  const cover = document.querySelector(".cover")!;
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute(
+      "aria-pressed",
+      String(cover.toggleAttribute("data-plan")),
+    );
+  });
+</script>
+<style>
+  .cover {
+    overflow: clip;
+  }
+  .scene {
+    position: relative;
+    background-color: var(--color-bg);
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 120rem;
+    margin: auto;
+  }
+  .intro {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(5rem, 8vw, 9.25rem);
+    width: fit-content;
+  }
+  .folio::before {
+    display: none;
+  }
+  h1 {
+    margin: 2.6rem 0 1.25rem;
+    font-size: clamp(4.7rem, 7.85vw, 7.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.042em;
+  }
+  h1 span {
+    color: var(--color-accent);
+  }
+  .lead {
+    max-width: 26rem;
+    font-size: clamp(1.06rem, 1.38vw, 1.3rem);
+    line-height: 1.48;
+    letter-spacing: -0.023em;
+    color: #494942;
+    text-wrap: pretty;
+  }
+  .intro :global(.btn) {
+    margin-top: 2.35rem;
+    font-size: 0.82rem;
+    height: 3.25rem;
+    padding-inline: 1.4rem;
+    gap: 1.85rem;
+  }
+  .intro :global(.btn__arrow) {
+    width: 19px;
+    height: 19px;
+  }
+  .strip {
+    border-block: 1px solid var(--color-line);
+  }
+  .strip .container-page,
+  .strip a,
+  .strip button {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .strip .container-page {
+    min-height: 4.4rem;
+    font: 0.74rem/1.4 var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .strip p {
+    margin-left: auto;
+    color: var(--color-fg-muted);
+  }
+  .strip p span {
+    margin-inline: 0.55rem;
+    color: var(--color-fg-subtle);
+  }
+  .strip button {
+    margin-left: 1rem;
+    padding-left: 1.8rem;
+    border-left: 1px solid var(--color-border);
+    cursor: pointer;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    min-height: 2rem;
+  }
+  .strip button[hidden] {
+    display: none;
+  }
+  .switch {
+    width: 2.2rem;
+    height: 1.25rem;
+    padding: 3px;
+    border: 1px solid;
+    border-radius: 2rem;
+    display: flex;
+    align-items: center;
+  }
+  .switch::after {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: currentColor;
+    transition: transform 230ms var(--ease-out);
+  }
+  .strip button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    color: #a53516;
+  }
+  .strip button[aria-pressed="true"] .switch::after {
+    transform: translateX(0.95rem);
+  }
+  .strip button:active {
+    opacity: 0.7;
+  }
+  @media (width >= 79rem) {
+    .scene {
+      min-height: min(46vw, 55rem);
+      display: grid;
+      align-items: center;
+    }
+  }
+  @media (width < 79rem) {
+    .intro {
+      padding-block: 5rem;
+    }
+    .lead {
+      max-width: 22rem;
+    }
+  }
+  @media (width < 60rem) {
+    .intro {
+      padding-block: 4rem 7rem;
+    }
+    h1 {
+      font-size: 8vw;
+    }
+    .lead {
+      max-width: 20rem;
+    }
+  }
+  @media (width < 48rem) {
+    .intro {
+      padding-block: 3.25rem 0;
+    }
+    h1 {
+      font-size: min(15.9vw, 6rem);
+      margin: 1.85rem 0 1.1rem;
+    }
+    .lead {
+      max-width: 26rem;
+      font-size: 1.025rem;
+    }
+    .intro :global(.btn) {
+      height: 3rem;
+      margin-top: 1.6rem;
+      font-size: 0.75rem;
+    }
+    .folio {
+      font-size: 0.6875rem;
+      gap: 0.625rem;
+    }
+    .strip .container-page {
+      min-height: 3.6rem;
+      font-size: clamp(0.5625rem, 2.7vw, 0.7rem);
+      letter-spacing: 0;
+      justify-content: space-between;
+    }
+    .strip a {
+      display: none;
+    }
+    .strip p {
+      margin: 0;
+    }
+    .strip button {
+      padding: 0;
+      margin: 0;
+      gap: 0.45rem;
+      border: none;
+      min-height: 44px;
+    }
+    .strip p span {
+      margin-inline: 0.15rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strip .switch::after {
+      transition: none;
+    }
+  }
+</style>

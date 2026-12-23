@@ -1,4 +1,17 @@
-# Comitas — resumo visual (v1, 2026-11-27)
+# Comitas · Atlas, proposta visual para a home
+
+Esta proposta usa o acervo de gravuras da Comitas como referência para as ilustrações de engenharia. A marca com Λ e o rodapé em camadas continuam na página.
+
+- **Tipografia.** Newsreader regular e itálica em títulos editoriais, com tamanho óptico variável. Geist no corpo e Geist Mono em legendas, botões e numeração. Fontes locais, sob licença OFL.
+- **Cores.** Papel `#F8F7F2`, tinta `#1C1C19`, linhas `#D6D4CB`, acento `#EF5026` em detalhes gráficos, texto de interação `#A53516`. Método sobre `#20211E`, contato sobre `#EDECE5`. Confirmação com visto `#4F7A3A` e texto `#344A2E`.
+- **Composição.** Conteúdo até 1560 px. A abertura une uma gravura original de aqueduto gerada para esta versão e um SVG desenhado sobre ela. O botão “Desenho técnico” revela a estrutura em perspectiva. No celular, a arte ocupa a largura abaixo da chamada.
+- **Soluções.** Quatro exemplos selecionáveis com ilustrações próprias em SVG. No teclado, as setas alternam o serviço. No celular, os quatro controles ficam acima do exemplo.
+- **Método e contato.** O capitel do acervo passa para o capítulo escuro. Perguntas em elementos nativos expansíveis. O formulário mantém linhas, erros e confirmação, agora ao lado da chamada.
+- **Movimento.** Preservar a hachura dos botões e o foco visível. Reduzir movimento desativa o desenho dos arcos, as entradas, o movimento da chave e a rolagem animada.
+
+---
+
+## Arquivo da direção anterior (v1, 2026-11-27)
 
 Base para o design e o desenvolvimento do site. A copy está em `docs/copy.md`.
 

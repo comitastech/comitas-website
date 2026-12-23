@@ -1,62 +1,54 @@
-# Comitas — copy do site (versão aprovada, 2026-11-27)
+# Comitas · Atlas, proposta de texto para avaliação
 
-Tom de referência: Nav9. Frases curtas e afirmativas, primeira pessoa do plural, sem adjetivo vazio,
-fala do contexto do cliente. Sem copiar frases deles.
+## Abertura
 
----
+Estúdio de software
 
-## 1. Topo
+**Seu negócio dita as regras.**
 
-**Do mesmo lado da mesa.**
+Criamos sistemas e agentes de IA sob medida, junto com quem vive a operação todos os dias.
 
-Construímos sistemas e agentes de IA junto com quem toca o negócio.
+**Ação principal** Entre em contato
 
-**Botão:** Entre em contato
+A legenda “Fig. 01 / Aqueduto” acompanha o controle “Desenho técnico”.
 
----
+## 01 / Soluções
 
-## 2. Quem atendemos (parágrafo curto, logo abaixo do topo)
+**O que fazemos**
 
-A Comitas trabalha com pequenas e médias empresas que já sabem o que querem construir, ou que só sabem que o jeito atual não aguenta crescer. Entramos cedo na conversa, construímos em ciclos curtos e ficamos por perto depois da entrega.
+Exemplos ilustrativos, sem atribuição a clientes.
 
----
+- **Sistemas web.** O pedido entra uma vez. Vendas acompanha o pagamento, o estoque reserva os itens e a expedição sabe o que separar.
+- **Agentes de IA.** Um cliente pergunta pela entrega. O agente consulta o pedido, responde com o prazo e chama sua equipe se houver uma exceção.
+- **Produtos digitais.** Você quer lançar um aplicativo de reservas. Começamos pelo essencial para testar com clientes reais, da escolha do horário à confirmação.
+- **Sites.** Quem chega pelo celular conhece seus serviços, vê os projetos e pede um orçamento ali mesmo. Sua equipe recebe o pedido com o contexto.
 
-## 3. Como trabalhamos
+## 02 / Como trabalhamos
 
-**Conversa.** Você explica a ideia do jeito que ela está hoje. Não precisa de documento.
+**Você participa de cada etapa.**
 
-**Desenho.** Decidimos juntos o que vem primeiro e deixamos tudo combinado por escrito.
+1. **Conversa.** Você mostra como o trabalho acontece hoje. A gente pergunta onde emperra e o que precisa continuar funcionando.
+2. **Desenho.** Juntos, escolhemos o primeiro problema a resolver. Você recebe por escrito o que vamos construir, quanto custa e quando fica pronto.
+3. **Construção.** Entregamos uma parte de cada vez. Sua equipe testa com situações do dia a dia e nos diz o que precisa mudar.
+4. **Evolução.** Com o sistema no ar, acompanhamos o uso e definimos com você os próximos ajustes.
 
-**Construção.** Entregas curtas, que você testa a cada etapa.
+## 03 / Dúvidas
 
-**Evolução.** Depois que entra no ar, o sistema acompanha o negócio.
+**Antes de começar**
 
-### Faixa de arquitetura
+**Preciso chegar com o projeto definido?** Pode começar com um exemplo. Uma tarefa que demora demais ou uma planilha que só uma pessoa entende já dá uma boa primeira conversa.
 
-Todo sistema começa por um bom desenho.
+**Vocês trabalham com pequenas empresas?** Sim. Trabalhamos com pequenas e médias empresas. Juntos, definimos uma primeira entrega que faça sentido para o tamanho da sua equipe.
 
----
+**Dá para aproveitar o sistema que já uso?** Depende de como ele permite acessar os dados. Podemos avaliar uma integração para que sua equipe continue usando o que já funciona.
 
-## 4. O que fazemos
+**Quanto custa e quanto tempo leva?** Depende do que precisa ficar pronto primeiro, de quantas telas o projeto envolve e das integrações necessárias. Com isso definido, apresentamos um orçamento e um prazo antes de começar.
 
-**Sistemas web.** Ferramentas internas feitas para o jeito que a sua empresa trabalha.
+## 04 / Contato
 
-**Agentes de IA.** Atendimento, triagem e tarefas repetitivas nas mãos de assistentes configurados para o seu contexto.
+**O que você quer resolver?**
 
-**Produtos digitais.** MVPs e aplicativos para colocar uma ideia à prova.
-
-**Sites.** Quando a presença digital faz parte do projeto.
-
----
-
-## 5. Chamada final
-
-**Tem uma ideia parada ou um processo travando a operação?**
-Conte sua ideia. Vamos pensar juntos no próximo passo.
-
-**Botão do formulário:** Enviar mensagem
-
----
+Conte o que está acontecendo. Respondemos por e-mail em até 5 dias úteis.
 
 ## Rodapé
 © 2026 Comitas. Todos os direitos reservados. · Brasil · Contato
@@ -74,8 +66,6 @@ Conte sua ideia. Vamos pensar juntos no próximo passo.
 
 ## Contato por e-mail
 
-- Título: Tem uma ideia parada ou um processo travando a operação?
-- Apoio: Conte sua ideia. Vamos pensar juntos no próximo passo.
 - Campos: Nome; E-mail; Empresa (opcional); Sua ideia (de 20 a 2.000 caracteres).
 - Chamadas para o formulário: Entre em contato.
 - Ação: Enviar mensagem. Enviando: Enviando sua mensagem…

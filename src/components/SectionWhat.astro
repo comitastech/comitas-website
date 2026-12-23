@@ -1,145 +1,222 @@
 ---
-/**
- * Section 4, "O que fazemos" (docs/copy.md): a typographic list with
- * dividers that draw in as it enters the viewport.
- */
-import SectionLabel from "./SectionLabel.astro";
-
+import ServiceDrawing from "./ServiceDrawing.astro";
 const services = [
   {
-    title: "Sistemas web.",
-    text: "Ferramentas internas feitas para o jeito que a sua empresa trabalha.",
+    id: "systems",
+    title: "Sistemas web",
+    example:
+      "O pedido entra uma vez. Vendas acompanha o pagamento, o estoque reserva os itens e a expedição sabe o que separar.",
+    caption: "Do pedido à expedição",
   },
   {
-    title: "Agentes de IA.",
-    text: "Atendimento, triagem e tarefas repetitivas nas mãos de assistentes configurados para o seu contexto.",
+    id: "agents",
+    title: "Agentes de IA",
+    example:
+      "Um cliente pergunta pela entrega. O agente consulta o pedido, responde com o prazo e chama sua equipe se houver uma exceção.",
+    caption: "Triagem de mensagens",
   },
   {
-    title: "Produtos digitais.",
-    text: "MVPs e aplicativos para colocar uma ideia à prova.",
+    id: "products",
+    title: "Produtos digitais",
+    example:
+      "Você quer lançar um aplicativo de reservas. Começamos pelo essencial para testar com clientes reais, da escolha do horário à confirmação.",
+    caption: "Fluxo de reserva",
   },
   {
-    // Extra to the positioning: lighter visual weight, same copy.
-    title: "Sites.",
-    text: "Quando a presença digital faz parte do projeto.",
-    secondary: true,
+    id: "sites",
+    title: "Sites",
+    example:
+      "Quem chega pelo celular conhece seus serviços, vê os projetos e pede um orçamento ali mesmo. Sua equipe recebe o pedido com o contexto.",
+    caption: "Site em duas telas",
   },
 ];
 ---
 
-<section class="container-page" aria-labelledby="o-que-fazemos">
-  <div class="section-space grid-12 gap-y-8 border-t border-line" data-reveal>
-    <div class="rv col-span-12 lg:col-span-3">
-      <SectionLabel index={4} as="h2" id="o-que-fazemos">
-        O que fazemos
-      </SectionLabel>
-    </div>
-    <ul class="services col-span-12 lg:col-span-9">
-      {services.map((service, i) => (
-        <li
-          class:list={["service", service.secondary && "service--secondary"]}
-          style={`--rv-i: ${i + 1}`}
-        >
-          <span class="divider" aria-hidden="true" />
-          <div class="rv service-row">
-            <span class="service-number type-label text-fg-subtle">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3 class="service-title type-h3">{service.title}</h3>
-            <p class="service-text type-body text-fg-muted">{service.text}</p>
-          </div>
-        </li>
+<section
+  class="chapter container-page"
+  id="o-que-fazemos"
+  aria-labelledby="services-title"
+>
+  <p class="folio">01 / Soluções</p>
+  <h2 id="services-title" class="editorial">
+    O que <em>fazemos</em>
+  </h2>
+  <fieldset>
+    <legend class="sr-only">Escolha um serviço para ver um exemplo</legend>
+    <div class="catalog">
+      {services.map(({ id, title, example, caption }, i) => (
+        <div class="choice">
+          <input
+            type="radio"
+            class="sr-only"
+            id={id}
+            name="service"
+            aria-describedby={`example-${id}`}
+            checked={i === 0}
+          />
+          <label for={id}>
+            {title}
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              stroke="currentColor"
+              stroke-width="1.4"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M2 11H20M12 3l8 8-8 8" />
+            </svg>
+          </label>
+          <p id={`example-${id}`}>{example}</p>
+          <figure>
+            <ServiceDrawing id={id} />
+            <figcaption class="type-caption">
+              Fig. 0{i + 2} &nbsp;/&nbsp; {caption}
+            </figcaption>
+          </figure>
+        </div>
       ))}
-    </ul>
-  </div>
+    </div>
+  </fieldset>
 </section>
-
-<script>
-  import "../scripts/reveal";
-</script>
-
 <style>
-  .service {
+  h2 {
+    margin: 1.8rem 0 2.5rem;
+  }
+  .catalog {
     position: relative;
-  }
-
-  /* Closing divider under the last row. */
-  .service:last-child::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 1px;
-    background-color: var(--color-border);
-    transform-origin: left center;
-    transition: transform 700ms var(--ease-out);
-    transition-delay: calc((var(--rv-i) + 1) * 90ms);
-  }
-
-  .divider {
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 1px;
-    background-color: var(--color-border);
-    transform-origin: left center;
-    transition: transform 700ms var(--ease-out);
-    transition-delay: calc(var(--rv-i) * 90ms);
-  }
-
-  /* Before the section is in view (JS only): dividers not drawn yet. */
-  :global(html.js) [data-reveal]:not(.is-in) .divider,
-  :global(html.js) [data-reveal]:not(.is-in) .service:last-child::after {
-    transform: scaleX(0);
-  }
-
-  .service-row {
     display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    column-gap: var(--gutter);
-    row-gap: 0.5rem;
-    padding-block: 1.5rem;
+    align-content: center;
+    min-height: 27rem;
   }
-
-  .service-number {
-    padding-top: 0.45em;
+  .choice {
+    width: 44%;
+    border-top: 1px solid var(--color-line);
   }
-
-  .service-text {
-    grid-column: 2;
-    max-width: 44ch;
+  .choice:last-child {
+    border-bottom: 1px solid var(--color-line);
   }
-
-  /* Keep the number close to the title and align the descriptions. */
-  @media (width >= 48rem) {
-    .service-row {
-      grid-template-columns: max-content minmax(0, 2fr) minmax(0, 3fr);
-      align-items: baseline;
-      padding-block: 1.75rem;
-    }
-
-    .service-number {
-      padding-top: 0;
-    }
-
-    .service-text {
-      grid-column: auto;
-    }
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.22rem 0;
+    font-size: clamp(1.4rem, 2.1vw, 2.2rem);
+    letter-spacing: -0.04em;
+    cursor: pointer;
+    line-height: 1.25;
   }
-
-  .service--secondary .service-title {
+  input:focus-visible + label {
+    outline: 1px solid;
+    outline-offset: 4px;
+  }
+  label svg {
+    transform: rotate(-45deg);
     color: var(--color-fg-muted);
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .divider,
-    .service:last-child::after {
-      transition: none;
+  label:is(:hover, :active) svg,
+  input:checked + label svg {
+    color: var(--color-accent);
+    transform: rotate(0);
+  }
+  label:active {
+    opacity: 0.7;
+  }
+  .choice p {
+    max-width: 43ch;
+    font-size: 1.06rem;
+    line-height: 1.6;
+    letter-spacing: -0.015em;
+    color: var(--color-fg-muted);
+    padding-bottom: 1.8rem;
+  }
+  figure {
+    position: absolute;
+    right: 0;
+    width: 49%;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    background: radial-gradient(#d5d3cb 0.8px, transparent 0.9px) center/17px
+      17px;
+  }
+  figcaption {
+    text-transform: uppercase;
+    background-color: var(--color-bg);
+    padding-inline: 0.65rem;
+    letter-spacing: 0.03em;
+  }
+  input:not(:checked) ~ p,
+  input:not(:checked) ~ figure {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    label svg {
+      transition:
+        transform 260ms var(--ease-out),
+        color 180ms;
     }
-
-    :global(html.js) [data-reveal]:not(.is-in) .divider,
-    :global(html.js) [data-reveal]:not(.is-in) .service:last-child::after {
-      transform: none;
+    input:checked ~ figure,
+    input:checked ~ p {
+      animation: plate-enter 360ms var(--ease-out);
+    }
+    @keyframes plate-enter {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+    }
+  }
+  @media (width < 48rem) {
+    /* Keep all controls stationary while switching examples. */
+    .catalog {
+      min-height: 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+    }
+    .choice {
+      display: contents;
+    }
+    label {
+      font-size: clamp(0.93rem, 4.3vw, 1.2rem);
+      padding-block: 1rem;
+      border-top: 1px solid var(--color-line);
+    }
+    input:checked + label {
+      border-top-color: var(--color-accent);
+    }
+    .choice p,
+    figure {
+      grid-column: 1 / -1;
+      order: 1;
+    }
+    h2 {
+      margin-bottom: 1.6rem;
+    }
+    figure {
+      position: static;
+      width: 100%;
+      gap: 1rem;
+      margin-bottom: 0;
+    }
+    .choice p {
+      font-size: 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--color-line);
+      max-width: none;
+    }
+    label svg {
+      width: 1rem;
+      height: 1rem;
+      transform: rotate(45deg);
+    }
+    input:checked + label svg {
+      transform: rotate(90deg);
     }
   }
 </style>

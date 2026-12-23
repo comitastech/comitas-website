@@ -35,13 +35,14 @@ const blockIndexing = noindex || !indexing.allowed;
     {description && <meta name="description" content={description} />}
     {blockIndexing && <meta name="robots" content={NOINDEX} />}
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f9f9f9" />
+    <meta name="theme-color" content="#f8f7f2" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-newsreader" preload />
     <Font cssVariable="--font-geist-mono" preload />
   </head>
   <body class="flex min-h-dvh flex-col">

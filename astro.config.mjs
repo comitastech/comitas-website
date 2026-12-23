@@ -40,6 +40,30 @@ export default defineConfig({
   integrations: [robotsHeader],
   fonts: [
     {
+      name: "Newsreader",
+      cssVariable: "--font-newsreader",
+      provider: fontProviders.local(),
+      fallbacks: ["Georgia", "serif"],
+      options: {
+        variants: [
+          {
+            src: [
+              "@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2",
+            ],
+            weight: "200 800",
+            style: "normal",
+          },
+          {
+            src: [
+              "@fontsource-variable/newsreader/files/newsreader-latin-standard-italic.woff2",
+            ],
+            weight: "200 800",
+            style: "italic",
+          },
+        ],
+      },
+    },
+    {
       name: "Geist",
       cssVariable: "--font-geist",
       provider: fontProviders.local(),
