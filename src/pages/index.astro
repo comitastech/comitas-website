@@ -17,27 +17,9 @@ import { contactHref, site } from "../config/site";
     <div class="scene">
       <div class="container-page">
         <div class="intro">
-          <p class="folio">
-            <svg
-              aria-hidden="true"
-              width="21"
-              height="21"
-              viewBox="0 0 24 24"
-              stroke="var(--color-accent)"
-              stroke-width="2.4"
-            >
-              {Array.from({ length: 8 }, (_, i) => (
-                <path d="M12 0V24" transform={`rotate(${22.5 * i} 12 12)`} />
-              ))}
-            </svg>
-            Estúdio de software
-          </p>
           <h1 id="hero-title" class="editorial">
             Seu negócio
-            <br />
-            <em>
-              dita as regras<span>.</span>
-            </em>
+            <br /> dita as regras.
           </h1>
           <p class="lead">{site.heroLead}</p>
           <Button href={contactHref} arrow="external">
@@ -47,31 +29,6 @@ import { contactHref, site } from "../config/site";
       </div>
       <HeroIllustration />
     </div>
-    <div class="strip">
-      <div class="container-page">
-        <a class="link" href="#o-que-fazemos">
-          <svg
-            width="16"
-            height="18"
-            viewBox="0 0 16 18"
-            aria-hidden="true"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.4"
-          >
-            <path d="M8 1v15m-6-6 6 6 6-6" />
-          </svg>
-          Explorar
-        </a>
-        <p>
-          Fig. 01 <span>/</span> Aqueduto
-        </p>
-        <button type="button" aria-pressed="false" hidden>
-          Desenho técnico
-          <span class="switch" aria-hidden="true"></span>
-        </button>
-      </div>
-    </div>
   </section>
   <SectionWhat />
   <SectionHow />
@@ -79,23 +36,48 @@ import { contactHref, site } from "../config/site";
   <SectionContact />
 </BaseLayout>
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>(".strip button")!;
-  const cover = document.querySelector(".cover")!;
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    toggle.setAttribute(
-      "aria-pressed",
-      String(cover.toggleAttribute("data-plan")),
-    );
+  const cover = document.querySelector<HTMLElement>(".cover")!;
+  const scene = cover.querySelector<HTMLElement>(".scene")!;
+  let distance = 0;
+  let progress = -1;
+
+  // The cover starts directly below the sticky header. Native scrolling
+  // drives both the hold and the drawing, including on the way back up.
+  function draw() {
+    const next = distance
+      ? Math.min(1, Math.max(0, window.scrollY / distance))
+      : 0;
+    if (next === progress) return;
+    progress = next;
+    scene.style.setProperty("--drawing", String(progress));
+  }
+
+  const resize = new ResizeObserver(() => {
+    distance = (cover.offsetHeight - scene.offsetHeight) * 0.85;
+    draw();
   });
+  resize.observe(cover);
+  resize.observe(scene);
+  window.addEventListener("scroll", draw, { passive: true });
 </script>
 <style>
-  .cover {
-    overflow: clip;
+  /* Leave a short final hold after all the arches are visible. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .cover::after {
+      content: "";
+      display: block;
+      height: clamp(9rem, 24svh, 14rem);
+    }
+    .scene {
+      position: sticky;
+      top: calc(var(--header-height) + 1px);
+    }
   }
   .scene {
-    position: relative;
     background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    /* Establish the illustration's containing block even without sticky. */
+    contain: layout;
     isolation: isolate;
     overflow: hidden;
     max-width: 120rem;
@@ -107,17 +89,11 @@ import { contactHref, site } from "../config/site";
     padding-block: clamp(5rem, 8vw, 9.25rem);
     width: fit-content;
   }
-  .folio::before {
-    display: none;
-  }
   h1 {
-    margin: 2.6rem 0 1.25rem;
-    font-size: clamp(4.7rem, 7.85vw, 7.6rem);
-    line-height: 0.95;
-    letter-spacing: -0.042em;
-  }
-  h1 span {
-    color: var(--color-accent);
+    margin: 0 0 1.85rem;
+    font-size: min(6.55vw, 6.5rem);
+    line-height: 1.015;
+    letter-spacing: -0.05em;
   }
   .lead {
     max-width: 26rem;
@@ -137,68 +113,6 @@ import { contactHref, site } from "../config/site";
   .intro :global(.btn__arrow) {
     width: 19px;
     height: 19px;
-  }
-  .strip {
-    border-block: 1px solid var(--color-line);
-  }
-  .strip .container-page,
-  .strip a,
-  .strip button {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-  }
-  .strip .container-page {
-    min-height: 4.4rem;
-    font: 0.74rem/1.4 var(--font-mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .strip p {
-    margin-left: auto;
-    color: var(--color-fg-muted);
-  }
-  .strip p span {
-    margin-inline: 0.55rem;
-    color: var(--color-fg-subtle);
-  }
-  .strip button {
-    margin-left: 1rem;
-    padding-left: 1.8rem;
-    border-left: 1px solid var(--color-border);
-    cursor: pointer;
-    text-transform: inherit;
-    letter-spacing: inherit;
-    min-height: 2rem;
-  }
-  .strip button[hidden] {
-    display: none;
-  }
-  .switch {
-    width: 2.2rem;
-    height: 1.25rem;
-    padding: 3px;
-    border: 1px solid;
-    border-radius: 2rem;
-    display: flex;
-    align-items: center;
-  }
-  .switch::after {
-    content: "";
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 50%;
-    background: currentColor;
-    transition: transform 230ms var(--ease-out);
-  }
-  .strip button:is(:hover, :focus-visible, [aria-pressed="true"]) {
-    color: #a53516;
-  }
-  .strip button[aria-pressed="true"] .switch::after {
-    transform: translateX(0.95rem);
-  }
-  .strip button:active {
-    opacity: 0.7;
   }
   @media (width >= 79rem) {
     .scene {
@@ -221,20 +135,18 @@ import { contactHref, site } from "../config/site";
     .intro {
       padding-block: 4rem 7rem;
     }
-    h1 {
-      font-size: 8vw;
-    }
+
     .lead {
       max-width: 20rem;
     }
   }
   @media (width < 48rem) {
     .intro {
-      padding-block: 3.25rem 0;
+      padding-block: clamp(3rem, 7svh, 4rem) 0;
     }
     h1 {
-      font-size: min(15.9vw, 6rem);
-      margin: 1.85rem 0 1.1rem;
+      font-size: min(14.2vw, 5.5rem);
+      margin-bottom: 1.35rem;
     }
     .lead {
       max-width: 26rem;
@@ -244,37 +156,6 @@ import { contactHref, site } from "../config/site";
       height: 3rem;
       margin-top: 1.6rem;
       font-size: 0.75rem;
-    }
-    .folio {
-      font-size: 0.6875rem;
-      gap: 0.625rem;
-    }
-    .strip .container-page {
-      min-height: 3.6rem;
-      font-size: clamp(0.5625rem, 2.7vw, 0.7rem);
-      letter-spacing: 0;
-      justify-content: space-between;
-    }
-    .strip a {
-      display: none;
-    }
-    .strip p {
-      margin: 0;
-    }
-    .strip button {
-      padding: 0;
-      margin: 0;
-      gap: 0.45rem;
-      border: none;
-      min-height: 44px;
-    }
-    .strip p span {
-      margin-inline: 0.15rem;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .strip .switch::after {
-      transition: none;
     }
   }
 </style>

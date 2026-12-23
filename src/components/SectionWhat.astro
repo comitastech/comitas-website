@@ -37,9 +37,9 @@ const services = [
   id="o-que-fazemos"
   aria-labelledby="services-title"
 >
-  <p class="folio">01 / Soluções</p>
+  <p class="folio">Soluções</p>
   <h2 id="services-title" class="editorial">
-    O que <em>fazemos</em>
+    O que fazemos
   </h2>
   <fieldset>
     <legend class="sr-only">Escolha um serviço para ver um exemplo</legend>
@@ -71,9 +71,7 @@ const services = [
           <p id={`example-${id}`}>{example}</p>
           <figure>
             <ServiceDrawing id={id} />
-            <figcaption class="type-caption">
-              Fig. 0{i + 2} &nbsp;/&nbsp; {caption}
-            </figcaption>
+            <figcaption class="type-caption">{caption}</figcaption>
           </figure>
         </div>
       ))}

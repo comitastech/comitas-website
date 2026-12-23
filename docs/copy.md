@@ -2,17 +2,13 @@
 
 ## Abertura
 
-Estúdio de software
-
 **Seu negócio dita as regras.**
 
 Criamos sistemas e agentes de IA sob medida, junto com quem vive a operação todos os dias.
 
 **Ação principal** Entre em contato
 
-A legenda “Fig. 01 / Aqueduto” acompanha o controle “Desenho técnico”.
-
-## 01 / Soluções
+## Soluções
 
 **O que fazemos**
 
@@ -23,7 +19,7 @@ Exemplos ilustrativos, sem atribuição a clientes.
 - **Produtos digitais.** Você quer lançar um aplicativo de reservas. Começamos pelo essencial para testar com clientes reais, da escolha do horário à confirmação.
 - **Sites.** Quem chega pelo celular conhece seus serviços, vê os projetos e pede um orçamento ali mesmo. Sua equipe recebe o pedido com o contexto.
 
-## 02 / Como trabalhamos
+## Como trabalhamos
 
 **Você participa de cada etapa.**
 
@@ -32,7 +28,7 @@ Exemplos ilustrativos, sem atribuição a clientes.
 3. **Construção.** Entregamos uma parte de cada vez. Sua equipe testa com situações do dia a dia e nos diz o que precisa mudar.
 4. **Evolução.** Com o sistema no ar, acompanhamos o uso e definimos com você os próximos ajustes.
 
-## 03 / Dúvidas
+## Dúvidas
 
 **Antes de começar**
 
@@ -44,7 +40,7 @@ Exemplos ilustrativos, sem atribuição a clientes.
 
 **Quanto custa e quanto tempo leva?** Depende do que precisa ficar pronto primeiro, de quantas telas o projeto envolve e das integrações necessárias. Com isso definido, apresentamos um orçamento e um prazo antes de começar.
 
-## 04 / Contato
+## Contato
 
 **O que você quer resolver?**
 
